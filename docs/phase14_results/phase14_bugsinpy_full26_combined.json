@@ -1,0 +1,983 @@
+{
+  "generated_at": "2026-12-24T08:00:11.168702+00:00",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "historical_experiments_intact": 132,
+  "pilot5_experiments": 5,
+  "phase14_full26_experiments": 52,
+  "configs": [
+    {
+      "config_id": "p14-A",
+      "label": "Static Analysis Baseline",
+      "nature": "deterministic",
+      "provider": "deterministic",
+      "model": "ast-v2-legb",
+      "prompt_version": "static-legb-v2.0",
+      "done": 26,
+      "tp": 1,
+      "fp": 28,
+      "fn": 51,
+      "dups": 0,
+      "verif_rej": 0,
+      "hall_path": 0,
+      "inv_line": 0,
+      "preds_total": 103,
+      "preds_active": 103,
+      "cf_tp": 0,
+      "cf_gt": 14,
+      "sf_tp": 1,
+      "sf_gt": 38,
+      "in_tok": 0,
+      "out_tok": 0,
+      "tot_tok": 0,
+      "tok_runs": 0,
+      "repos": {
+        "PySnooper": {
+          "bugs": 3,
+          "tp": 1,
+          "fp": 4,
+          "fn": 13
+        },
+        "cookiecutter": {
+          "bugs": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 11
+        },
+        "httpie": {
+          "bugs": 5,
+          "tp": 0,
+          "fp": 4,
+          "fn": 6
+        },
+        "sanic": {
+          "bugs": 5,
+          "tp": 0,
+          "fp": 4,
+          "fn": 5
+        },
+        "tqdm": {
+          "bugs": 9,
+          "tp": 0,
+          "fp": 16,
+          "fn": 16
+        }
+      },
+      "precision": 0.0345,
+      "recall": 0.0192,
+      "f1": 0.0247,
+      "median_ms": 59.0,
+      "avg_ms": 88.3,
+      "min_ms": 12,
+      "max_ms": 270,
+      "cf_recall": 0.0,
+      "sf_recall": 0.0263,
+      "duplicate_rate": 0.0,
+      "hallucinated_path_rate": 0.0,
+      "invalid_line_rate": 0.0,
+      "unsupported_finding_rate": 0.2718,
+      "verification_rejection_rate": 0.0
+    },
+    {
+      "config_id": "p14-B",
+      "label": "Gemini Only",
+      "nature": "live",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_version": "single-v1.0",
+      "done": 24,
+      "tp": 4,
+      "fp": 39,
+      "fn": 46,
+      "dups": 0,
+      "verif_rej": 0,
+      "hall_path": 0,
+      "inv_line": 0,
+      "preds_total": 43,
+      "preds_active": 43,
+      "cf_tp": 0,
+      "cf_gt": 14,
+      "sf_tp": 4,
+      "sf_gt": 36,
+      "in_tok": 230455,
+      "out_tok": 15836,
+      "tot_tok": 246291,
+      "tok_runs": 24,
+      "repos": {
+        "PySnooper": {
+          "bugs": 3,
+          "tp": 2,
+          "fp": 4,
+          "fn": 12
+        },
+        "cookiecutter": {
+          "bugs": 4,
+          "tp": 0,
+          "fp": 7,
+          "fn": 11
+        },
+        "httpie": {
+          "bugs": 5,
+          "tp": 1,
+          "fp": 7,
+          "fn": 5
+        },
+        "sanic": {
+          "bugs": 5,
+          "tp": 1,
+          "fp": 9,
+          "fn": 4
+        },
+        "tqdm": {
+          "bugs": 7,
+          "tp": 0,
+          "fp": 12,
+          "fn": 14
+        }
+      },
+      "precision": 0.093,
+      "recall": 0.08,
+      "f1": 0.086,
+      "median_ms": 6811.5,
+      "avg_ms": 7065.5,
+      "min_ms": 2139,
+      "max_ms": 12789,
+      "cf_recall": 0.0,
+      "sf_recall": 0.1111,
+      "duplicate_rate": 0.0,
+      "hallucinated_path_rate": 0.0,
+      "invalid_line_rate": 0.0,
+      "unsupported_finding_rate": 0.907,
+      "verification_rejection_rate": 0.0
+    },
+    {
+      "config_id": "p14-C",
+      "label": "Static Analysis + Gemini",
+      "nature": "live",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_version": "single-v1.0",
+      "done": 25,
+      "tp": 6,
+      "fp": 58,
+      "fn": 45,
+      "dups": 0,
+      "verif_rej": 0,
+      "hall_path": 0,
+      "inv_line": 0,
+      "preds_total": 136,
+      "preds_active": 136,
+      "cf_tp": 0,
+      "cf_gt": 14,
+      "sf_tp": 6,
+      "sf_gt": 37,
+      "in_tok": 250167,
+      "out_tok": 16162,
+      "tot_tok": 266329,
+      "tok_runs": 25,
+      "repos": {
+        "PySnooper": {
+          "bugs": 3,
+          "tp": 1,
+          "fp": 8,
+          "fn": 13
+        },
+        "cookiecutter": {
+          "bugs": 4,
+          "tp": 0,
+          "fp": 6,
+          "fn": 11
+        },
+        "httpie": {
+          "bugs": 5,
+          "tp": 2,
+          "fp": 10,
+          "fn": 4
+        },
+        "sanic": {
+          "bugs": 5,
+          "tp": 2,
+          "fp": 12,
+          "fn": 3
+        },
+        "tqdm": {
+          "bugs": 8,
+          "tp": 1,
+          "fp": 22,
+          "fn": 14
+        }
+      },
+      "precision": 0.0938,
+      "recall": 0.1176,
+      "f1": 0.1044,
+      "median_ms": 4533,
+      "avg_ms": 6216.9,
+      "min_ms": 1653,
+      "max_ms": 12453,
+      "cf_recall": 0.0,
+      "sf_recall": 0.1622,
+      "duplicate_rate": 0.0,
+      "hallucinated_path_rate": 0.0,
+      "invalid_line_rate": 0.0,
+      "unsupported_finding_rate": 0.4265,
+      "verification_rejection_rate": 0.0
+    },
+    {
+      "config_id": "p14-D",
+      "label": "Repository Intelligence + Gemini",
+      "nature": "live",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_version": "repo-single-v1.0",
+      "done": 25,
+      "tp": 4,
+      "fp": 55,
+      "fn": 47,
+      "dups": 0,
+      "verif_rej": 0,
+      "hall_path": 0,
+      "inv_line": 0,
+      "preds_total": 131,
+      "preds_active": 131,
+      "cf_tp": 0,
+      "cf_gt": 14,
+      "sf_tp": 4,
+      "sf_gt": 37,
+      "in_tok": 221961,
+      "out_tok": 14731,
+      "tot_tok": 236692,
+      "tok_runs": 25,
+      "repos": {
+        "PySnooper": {
+          "bugs": 3,
+          "tp": 1,
+          "fp": 6,
+          "fn": 13
+        },
+        "cookiecutter": {
+          "bugs": 4,
+          "tp": 0,
+          "fp": 4,
+          "fn": 11
+        },
+        "httpie": {
+          "bugs": 5,
+          "tp": 1,
+          "fp": 11,
+          "fn": 5
+        },
+        "sanic": {
+          "bugs": 5,
+          "tp": 0,
+          "fp": 13,
+          "fn": 5
+        },
+        "tqdm": {
+          "bugs": 8,
+          "tp": 2,
+          "fp": 21,
+          "fn": 13
+        }
+      },
+      "precision": 0.0678,
+      "recall": 0.0784,
+      "f1": 0.0727,
+      "median_ms": 6538,
+      "avg_ms": 7629.2,
+      "min_ms": 1942,
+      "max_ms": 18731,
+      "cf_recall": 0.0,
+      "sf_recall": 0.1081,
+      "duplicate_rate": 0.0,
+      "hallucinated_path_rate": 0.0,
+      "invalid_line_rate": 0.0,
+      "unsupported_finding_rate": 0.4198,
+      "verification_rejection_rate": 0.0
+    },
+    {
+      "config_id": "p14-E",
+      "label": "Repository Intelligence + Multi-Agent Gemini",
+      "nature": "live",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_version": "ma-verify-v1.0",
+      "done": 26,
+      "tp": 6,
+      "fp": 44,
+      "fn": 46,
+      "dups": 0,
+      "verif_rej": 78,
+      "hall_path": 0,
+      "inv_line": 0,
+      "preds_total": 150,
+      "preds_active": 72,
+      "cf_tp": 1,
+      "cf_gt": 14,
+      "sf_tp": 5,
+      "sf_gt": 38,
+      "in_tok": 915742,
+      "out_tok": 45570,
+      "tot_tok": 961312,
+      "tok_runs": 26,
+      "repos": {
+        "PySnooper": {
+          "bugs": 3,
+          "tp": 4,
+          "fp": 3,
+          "fn": 10
+        },
+        "cookiecutter": {
+          "bugs": 4,
+          "tp": 0,
+          "fp": 3,
+          "fn": 11
+        },
+        "httpie": {
+          "bugs": 5,
+          "tp": 1,
+          "fp": 4,
+          "fn": 5
+        },
+        "sanic": {
+          "bugs": 5,
+          "tp": 0,
+          "fp": 10,
+          "fn": 5
+        },
+        "tqdm": {
+          "bugs": 9,
+          "tp": 1,
+          "fp": 24,
+          "fn": 15
+        }
+      },
+      "precision": 0.12,
+      "recall": 0.1154,
+      "f1": 0.1177,
+      "median_ms": 20932.5,
+      "avg_ms": 248249.4,
+      "min_ms": 9135,
+      "max_ms": 5952205,
+      "cf_recall": 0.0714,
+      "sf_recall": 0.1316,
+      "duplicate_rate": 0.0,
+      "hallucinated_path_rate": 0.0,
+      "invalid_line_rate": 0.0,
+      "unsupported_finding_rate": 0.6111,
+      "verification_rejection_rate": 0.52
+    }
+  ],
+  "matching_policy_sensitivity": {
+    "exact_line": {
+      "p14-A": {
+        "tp": 1,
+        "fp": 28,
+        "fn": 51,
+        "cf_tp": 0,
+        "cf_gt": 14,
+        "precision": 0.0345,
+        "recall": 0.0192,
+        "f1": 0.0247,
+        "cf_recall": 0.0
+      },
+      "p14-B": {
+        "tp": 3,
+        "fp": 40,
+        "fn": 47,
+        "cf_tp": 0,
+        "cf_gt": 14,
+        "precision": 0.0698,
+        "recall": 0.06,
+        "f1": 0.0645,
+        "cf_recall": 0.0
+      },
+      "p14-C": {
+        "tp": 6,
+        "fp": 58,
+        "fn": 45,
+        "cf_tp": 0,
+        "cf_gt": 14,
+        "precision": 0.0938,
+        "recall": 0.1176,
+        "f1": 0.1044,
+        "cf_recall": 0.0
+      },
+      "p14-D": {
+        "tp": 4,
+        "fp": 55,
+        "fn": 47,
+        "cf_tp": 0,
+        "cf_gt": 14,
+        "precision": 0.0678,
+        "recall": 0.0784,
+        "f1": 0.0727,
+        "cf_recall": 0.0
+      },
+      "p14-E": {
+        "tp": 6,
+        "fp": 44,
+        "fn": 46,
+        "cf_tp": 1,
+        "cf_gt": 14,
+        "precision": 0.12,
+        "recall": 0.1154,
+        "f1": 0.1177,
+        "cf_recall": 0.0714
+      }
+    },
+    "line_window_2": {
+      "p14-A": {
+        "tp": 1,
+        "fp": 28,
+        "fn": 51,
+        "cf_tp": 0,
+        "cf_gt": 14,
+        "precision": 0.0345,
+        "recall": 0.0192,
+        "f1": 0.0247,
+        "cf_recall": 0.0
+      },
+      "p14-B": {
+        "tp": 4,
+        "fp": 39,
+        "fn": 46,
+        "cf_tp": 0,
+        "cf_gt": 14,
+        "precision": 0.093,
+        "recall": 0.08,
+        "f1": 0.086,
+        "cf_recall": 0.0
+      },
+      "p14-C": {
+        "tp": 6,
+        "fp": 58,
+        "fn": 45,
+        "cf_tp": 0,
+        "cf_gt": 14,
+        "precision": 0.0938,
+        "recall": 0.1176,
+        "f1": 0.1044,
+        "cf_recall": 0.0
+      },
+      "p14-D": {
+        "tp": 4,
+        "fp": 55,
+        "fn": 47,
+        "cf_tp": 0,
+        "cf_gt": 14,
+        "precision": 0.0678,
+        "recall": 0.0784,
+        "f1": 0.0727,
+        "cf_recall": 0.0
+      },
+      "p14-E": {
+        "tp": 6,
+        "fp": 44,
+        "fn": 46,
+        "cf_tp": 1,
+        "cf_gt": 14,
+        "precision": 0.12,
+        "recall": 0.1154,
+        "f1": 0.1177,
+        "cf_recall": 0.0714
+      }
+    },
+    "function_level": {
+      "p14-A": {
+        "tp": 5,
+        "fp": 24,
+        "fn": 52,
+        "cf_tp": 1,
+        "cf_gt": 16,
+        "precision": 0.1724,
+        "recall": 0.0877,
+        "f1": 0.1163,
+        "cf_recall": 0.0625
+      },
+      "p14-B": {
+        "tp": 9,
+        "fp": 31,
+        "fn": 46,
+        "cf_tp": 3,
+        "cf_gt": 16,
+        "precision": 0.225,
+        "recall": 0.1636,
+        "f1": 0.1894,
+        "cf_recall": 0.1875
+      },
+      "p14-C": {
+        "tp": 15,
+        "fp": 46,
+        "fn": 41,
+        "cf_tp": 3,
+        "cf_gt": 16,
+        "precision": 0.2459,
+        "recall": 0.2679,
+        "f1": 0.2564,
+        "cf_recall": 0.1875
+      },
+      "p14-D": {
+        "tp": 14,
+        "fp": 44,
+        "fn": 42,
+        "cf_tp": 3,
+        "cf_gt": 16,
+        "precision": 0.2414,
+        "recall": 0.25,
+        "f1": 0.2456,
+        "cf_recall": 0.1875
+      },
+      "p14-E": {
+        "tp": 13,
+        "fp": 36,
+        "fn": 44,
+        "cf_tp": 2,
+        "cf_gt": 16,
+        "precision": 0.2653,
+        "recall": 0.2281,
+        "f1": 0.2453,
+        "cf_recall": 0.125
+      }
+    }
+  },
+  "verification_rejections_p14_e": {
+    "total": 78,
+    "valid_gt_rejected": 2
+  },
+  "agent_contributions_p14_e": {
+    "security_reviewer": {
+      "tp": 1,
+      "fp": 8
+    },
+    "static_analysis": {
+      "tp": 0,
+      "fp": 16
+    },
+    "performance_reviewer": {
+      "tp": 2,
+      "fp": 7
+    },
+    "logic_reviewer": {
+      "tp": 3,
+      "fp": 22
+    }
+  },
+  "true_positives": [
+    {
+      "config_id": "p14-B",
+      "dataset": "BugsInPy PySnooper #2",
+      "file": "buggy/pysnooper/tracer.py",
+      "pred_line": "80-86",
+      "gt_line": "87-87",
+      "is_cross_file": false,
+      "pred_title": "IndexError on empty source lines or invalid decoding check",
+      "decision": "true_positive",
+      "detected_by": [
+        "llm"
+      ]
+    },
+    {
+      "config_id": "p14-A",
+      "dataset": "BugsInPy PySnooper #3",
+      "file": "buggy/pysnooper/pysnooper.py",
+      "pred_line": "26-26",
+      "gt_line": "26-26",
+      "is_cross_file": false,
+      "pred_title": "Potentially undefined identifier 'output_path'",
+      "decision": "true_positive",
+      "detected_by": [
+        "ast"
+      ]
+    },
+    {
+      "config_id": "p14-B",
+      "dataset": "BugsInPy PySnooper #3",
+      "file": "buggy/pysnooper/pysnooper.py",
+      "pred_line": "24-27",
+      "gt_line": "26-26",
+      "is_cross_file": false,
+      "pred_title": "Reference to undefined variable output_path",
+      "decision": "true_positive",
+      "detected_by": [
+        "llm"
+      ]
+    },
+    {
+      "config_id": "p14-C",
+      "dataset": "BugsInPy PySnooper #3",
+      "file": "buggy/pysnooper/pysnooper.py",
+      "pred_line": "25-27",
+      "gt_line": "26-26",
+      "is_cross_file": false,
+      "pred_title": "Potentially undefined identifier 'output_path'",
+      "decision": "true_positive",
+      "detected_by": [
+        "ast",
+        "llm"
+      ]
+    },
+    {
+      "config_id": "p14-D",
+      "dataset": "BugsInPy PySnooper #3",
+      "file": "buggy/pysnooper/pysnooper.py",
+      "pred_line": "24-27",
+      "gt_line": "26-26",
+      "is_cross_file": false,
+      "pred_title": "Potentially undefined identifier 'output_path'",
+      "decision": "true_positive",
+      "detected_by": [
+        "ast",
+        "llm"
+      ]
+    },
+    {
+      "config_id": "p14-D",
+      "dataset": "BugsInPy httpie #3",
+      "file": "buggy/httpie/sessions.py",
+      "pred_line": "103-104",
+      "gt_line": "101-106",
+      "is_cross_file": false,
+      "pred_title": "Unsafe .decode() call on request header values assuming Python 2",
+      "decision": "true_positive",
+      "detected_by": [
+        "llm"
+      ]
+    },
+    {
+      "config_id": "p14-B",
+      "dataset": "BugsInPy httpie #4",
+      "file": "buggy/httpie/models.py",
+      "pred_line": "106-107",
+      "gt_line": "105-106",
+      "is_cross_file": false,
+      "pred_title": "Case-Sensitive Header Lookup Can Miss Existing 'Host' Header",
+      "decision": "true_positive",
+      "detected_by": [
+        "llm"
+      ]
+    },
+    {
+      "config_id": "p14-C",
+      "dataset": "BugsInPy httpie #4",
+      "file": "buggy/httpie/models.py",
+      "pred_line": "104-107",
+      "gt_line": "105-106",
+      "is_cross_file": false,
+      "pred_title": "Case-Insensitive Header Key Lookup Using Standard Dict",
+      "decision": "true_positive",
+      "detected_by": [
+        "llm"
+      ]
+    },
+    {
+      "config_id": "p14-C",
+      "dataset": "BugsInPy httpie #5",
+      "file": "buggy/httpie/cli.py",
+      "pred_line": "42-44",
+      "gt_line": "43-46",
+      "is_cross_file": false,
+      "pred_title": "Unescaped Separator in Regular Expression Construction",
+      "decision": "ambiguous",
+      "detected_by": [
+        "llm"
+      ]
+    },
+    {
+      "config_id": "p14-B",
+      "dataset": "BugsInPy sanic #4",
+      "file": "buggy/sanic/request.py",
+      "pred_line": "522-523",
+      "gt_line": "522-523",
+      "is_cross_file": false,
+      "pred_title": "TypeError on checking SERVER_NAME when it is None",
+      "decision": "true_positive",
+      "detected_by": [
+        "llm"
+      ]
+    },
+    {
+      "config_id": "p14-C",
+      "dataset": "BugsInPy sanic #4",
+      "file": "buggy/sanic/request.py",
+      "pred_line": "522-523",
+      "gt_line": "522-523",
+      "is_cross_file": false,
+      "pred_title": "AttributeError on accessing server_name when config lacks SERVER_NAME",
+      "decision": "true_positive",
+      "detected_by": [
+        "llm"
+      ]
+    },
+    {
+      "config_id": "p14-C",
+      "dataset": "BugsInPy sanic #5",
+      "file": "buggy/sanic/log.py",
+      "pred_line": "8-56",
+      "gt_line": "9-9",
+      "is_cross_file": false,
+      "pred_title": "Logger name mismatch between configuration and retrieval",
+      "decision": "true_positive",
+      "detected_by": [
+        "llm"
+      ]
+    },
+    {
+      "config_id": "p14-C",
+      "dataset": "BugsInPy tqdm #1",
+      "file": "buggy/tqdm/contrib/__init__.py",
+      "pred_line": "41-41",
+      "gt_line": "41-41",
+      "is_cross_file": false,
+      "pred_title": "Incorrect positional argument passed to tqdm_class in tenumerate",
+      "decision": "true_positive",
+      "detected_by": [
+        "llm"
+      ]
+    },
+    {
+      "config_id": "p14-D",
+      "dataset": "BugsInPy tqdm #1",
+      "file": "buggy/tqdm/contrib/__init__.py",
+      "pred_line": "41-41",
+      "gt_line": "41-41",
+      "is_cross_file": false,
+      "pred_title": "Incorrect positional argument usage for tqdm_class in tenumerate",
+      "decision": "true_positive",
+      "detected_by": [
+        "llm"
+      ]
+    },
+    {
+      "config_id": "p14-D",
+      "dataset": "BugsInPy tqdm #9",
+      "file": "buggy/tqdm/_tqdm.py",
+      "pred_line": "362-363",
+      "gt_line": "363-363",
+      "is_cross_file": false,
+      "pred_title": "TypeError Risk in __len__ when iterable is None",
+      "decision": "true_positive",
+      "detected_by": [
+        "llm"
+      ]
+    },
+    {
+      "config_id": "p14-E",
+      "dataset": "BugsInPy PySnooper #1",
+      "file": "buggy/pysnooper/tracer.py",
+      "pred_line": "133-133",
+      "gt_line": "133-133",
+      "is_cross_file": true,
+      "pred_title": "Unsanitized File Path Used in FileWriter",
+      "decision": "ambiguous",
+      "detected_by": [
+        "security_reviewer"
+      ]
+    },
+    {
+      "config_id": "p14-E",
+      "dataset": "BugsInPy PySnooper #2",
+      "file": "buggy/pysnooper/tracer.py",
+      "pred_line": "132-135",
+      "gt_line": "133-139",
+      "is_cross_file": false,
+      "pred_title": "Repeated Synchronous File I/O inside Tracer Write Path",
+      "decision": "ambiguous",
+      "detected_by": [
+        "performance_reviewer"
+      ]
+    },
+    {
+      "config_id": "p14-E",
+      "dataset": "BugsInPy PySnooper #2",
+      "file": "buggy/pysnooper/tracer.py",
+      "pred_line": "26-28",
+      "gt_line": "22-26",
+      "is_cross_file": false,
+      "pred_title": "Quadratic Complexity in Local Variable Sorting via List Index Lookup",
+      "decision": "ambiguous",
+      "detected_by": [
+        "performance_reviewer"
+      ]
+    },
+    {
+      "config_id": "p14-E",
+      "dataset": "BugsInPy PySnooper #3",
+      "file": "buggy/pysnooper/pysnooper.py",
+      "pred_line": "24-27",
+      "gt_line": "26-26",
+      "is_cross_file": false,
+      "pred_title": "Undefined variable output_path used in file write function",
+      "decision": "true_positive",
+      "detected_by": [
+        "logic_reviewer"
+      ]
+    },
+    {
+      "config_id": "p14-E",
+      "dataset": "BugsInPy httpie #4",
+      "file": "buggy/httpie/models.py",
+      "pred_line": "106-107",
+      "gt_line": "105-106",
+      "is_cross_file": false,
+      "pred_title": "Case-sensitive 'Host' header check may miss existing lowercase 'host' header",
+      "decision": "true_positive",
+      "detected_by": [
+        "logic_reviewer"
+      ]
+    },
+    {
+      "config_id": "p14-E",
+      "dataset": "BugsInPy tqdm #1",
+      "file": "buggy/tqdm/contrib/__init__.py",
+      "pred_line": "41-41",
+      "gt_line": "41-41",
+      "is_cross_file": false,
+      "pred_title": "Incorrect argument passing to tqdm_class in tenumerate",
+      "decision": "true_positive",
+      "detected_by": [
+        "logic_reviewer"
+      ]
+    }
+  ],
+  "fp_reasons": {
+    "p14-A": {
+      "Incorrect rule-based detection (AST)": 28
+    },
+    "p14-B": {
+      "Incorrect line localization (within 20 lines of GT)": 5,
+      "Unsupported AI claim / unpatched issue": 34
+    },
+    "p14-C": {
+      "Incorrect rule-based detection (AST)": 22,
+      "Unsupported AI claim / unpatched issue": 31,
+      "Incorrect line localization (within 20 lines of GT)": 5
+    },
+    "p14-D": {
+      "Incorrect rule-based detection (AST)": 22,
+      "Unsupported AI claim / unpatched issue": 29,
+      "Incorrect line localization (within 20 lines of GT)": 4
+    },
+    "p14-E": {
+      "Incorrect rule-based detection (AST)": 16,
+      "Unsupported AI claim / unpatched issue": 23,
+      "Incorrect line localization (within 20 lines of GT)": 5
+    }
+  },
+  "fn_reasons": {
+    "p14-A": {
+      "Cross-file reasoning failure": 5,
+      "Ground-truth ambiguity (fallback hunk)": 29,
+      "Static rule gap (semantic bug)": 17
+    },
+    "p14-B": {
+      "Cross-file reasoning failure": 5,
+      "Ground-truth ambiguity (fallback hunk)": 28,
+      "Missing contextual understanding / semantic miss": 13
+    },
+    "p14-C": {
+      "Cross-file reasoning failure": 5,
+      "Ground-truth ambiguity (fallback hunk)": 29,
+      "Missing contextual understanding / semantic miss": 11
+    },
+    "p14-D": {
+      "Cross-file reasoning failure": 5,
+      "Ground-truth ambiguity (fallback hunk)": 27,
+      "Missing contextual understanding / semantic miss": 15
+    },
+    "p14-E": {
+      "Cross-file reasoning failure": 4,
+      "Ground-truth ambiguity (fallback hunk)": 27,
+      "Missing contextual understanding / semantic miss": 15
+    }
+  },
+  "failed_attempts": [
+    {
+      "dataset": "BugsInPy cookiecutter #3",
+      "config_id": "p14-B",
+      "status": "failed",
+      "error": "Provider failed [provider_server_error]: Provider experienced a server error (HTTP 503). Provider detail: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "dataset": "BugsInPy tqdm #4",
+      "config_id": "p14-B",
+      "status": "failed",
+      "error": "Malformed LLM JSON: Expecting ',' delimiter: line 6 column 1068 (char 1433)"
+    },
+    {
+      "dataset": "BugsInPy tqdm #7",
+      "config_id": "p14-B",
+      "status": "failed",
+      "error": "Malformed LLM JSON: Expecting ',' delimiter: line 12 column 76 (char 944)"
+    },
+    {
+      "dataset": "BugsInPy tqdm #7",
+      "config_id": "p14-C",
+      "status": "failed",
+      "error": "Malformed LLM JSON: Expecting ',' delimiter: line 12 column 181 (char 1014)"
+    },
+    {
+      "dataset": "BugsInPy tqdm #7",
+      "config_id": "p14-D",
+      "status": "failed",
+      "error": "JSONDecodeError: Expecting ',' delimiter: line 12 column 63 (char 743)"
+    },
+    {
+      "dataset": "BugsInPy tqdm #5",
+      "config_id": "p14-E",
+      "status": "failed",
+      "error": "All live Gemini reviewer agents failed: logic_reviewer: ConnectError: [Errno 11001] getaddrinfo failed; security_reviewer: ConnectError: [Errno 11001] getaddrinfo failed; performance_reviewer: ConnectError: [Errno 11001] getaddrinfo failed"
+    },
+    {
+      "dataset": "BugsInPy tqdm #6",
+      "config_id": "p14-E",
+      "status": "failed",
+      "error": "All live Gemini reviewer agents failed: logic_reviewer: ConnectError: [Errno 11001] getaddrinfo failed; security_reviewer: ConnectError: [Errno 11001] getaddrinfo failed; performance_reviewer: ConnectError: [Errno 11001] getaddrinfo failed"
+    },
+    {
+      "dataset": "BugsInPy tqdm #7",
+      "config_id": "p14-E",
+      "status": "failed",
+      "error": "All live Gemini reviewer agents failed: logic_reviewer: ConnectError: [Errno 11001] getaddrinfo failed; security_reviewer: ConnectError: [Errno 11001] getaddrinfo failed; performance_reviewer: ConnectError: [Errno 11001] getaddrinfo failed"
+    },
+    {
+      "dataset": "BugsInPy tqdm #8",
+      "config_id": "p14-E",
+      "status": "failed",
+      "error": "All live Gemini reviewer agents failed: logic_reviewer: ConnectError: [Errno 11001] getaddrinfo failed; security_reviewer: ConnectError: [Errno 11001] getaddrinfo failed; performance_reviewer: ConnectError: [Errno 11001] getaddrinfo failed"
+    },
+    {
+      "dataset": "BugsInPy tqdm #9",
+      "config_id": "p14-E",
+      "status": "failed",
+      "error": "All live Gemini reviewer agents failed: logic_reviewer: ConnectError: [Errno 11001] getaddrinfo failed; security_reviewer: ConnectError: [Errno 11001] getaddrinfo failed; performance_reviewer: ConnectError: [Errno 11001] getaddrinfo failed"
+    }
+  ],
+  "dataset_checksums": {
+    "BugsInPy PySnooper #1": "bca2159f765be2af4499b60de56558dd4fe464adfbedec36e51117ad9f97fb1c",
+    "BugsInPy PySnooper #2": "2bdcd341d69beb7d15131f4235ed3d8718d9d5b43a33a92d5bebebd93bba71c7",
+    "BugsInPy PySnooper #3": "e848b29d876538c6c8c08b2313201ebe7e4eda88e57f70c598fd4ec29817217d",
+    "BugsInPy cookiecutter #1": "a6998ffbef220363e7f2ebeb74aa8617ea75400eca8ae964d4e7ec0be429e2d9",
+    "BugsInPy cookiecutter #2": "9a44ecb9fedd3d7412f9f264e817dc5e15f979037e3ba5aa1dfb32ea62a0cf1e",
+    "BugsInPy cookiecutter #3": "e707adf7462fdc1ffe443bfce11e601d49eba15b958a83bf4e5c4bdaa325bf30",
+    "BugsInPy cookiecutter #4": "7ee0d20b71d5e50abf925ce44bfa4bb1f63fd6bb112638fd9056a40c60191d4d",
+    "BugsInPy httpie #1": "25fee9b8dbc4c88bc930999ef8754c12b9acce2d57ca80b9055d5bc5d5fca235",
+    "BugsInPy httpie #2": "01a56d70eba7957411ffbc1b8a95daf898ae95b99e7081b227671cc353b9347b",
+    "BugsInPy httpie #3": "9f3551e87ead81d57d22468ec4d3efc6dac7ed76b09f08ce6fd0b979eec8fa6c",
+    "BugsInPy httpie #4": "ca4f8e94b5ee0843dd25fffae0e0901d26466af6df343a9f039bf1079073ddc8",
+    "BugsInPy httpie #5": "b6fc71e0564201f1be8ed475612653033a4dd9febbbd63ca987683fc6af03d75",
+    "BugsInPy sanic #1": "e8856b06b842d4c4a8b909ee1ec815733acc299cd5681faaf3d5217223ff9775",
+    "BugsInPy sanic #2": "62236a5200358f72257a9c06a5253e3a9bd6829cdcc5ffaa8ae92349dd2b8321",
+    "BugsInPy sanic #3": "efd36c02c34197c598c34c54e2a9dbd09ba8861eaf6c03953246375376a94d6a",
+    "BugsInPy sanic #4": "83e728189d57f85f2774651e913376c4a5bf3586db394c54c1202e5f8509fa49",
+    "BugsInPy sanic #5": "76c821fd448ee2a299d0f22dfe92aeb78a25b247e16f224d78981831b062993c",
+    "BugsInPy tqdm #1": "73a4a2c7fa7b809df02b631d5980b456c5a0c051c608cf865a0c828dea0f099f",
+    "BugsInPy tqdm #2": "6a8e6e8127be549642ff4849e31fde785907d0507e7252db65bac652bd8b39ca",
+    "BugsInPy tqdm #3": "d3f64dfe91acb0b8492f740dd6fd420c0280a30b7de46724e462f19dfbf505d1",
+    "BugsInPy tqdm #4": "e49c4ba773434fdefa637bb98fd49797fadc4ce0d3f63deea1e22391251e0e89",
+    "BugsInPy tqdm #5": "a98b071fcfaf70a8f5bcedcd01699e4728961c0d4372b34d0da4e10fa806d9ad",
+    "BugsInPy tqdm #6": "b12b43112ec9a096207d2d5167762b7e9dd093cd840aa54fadc1b9b743c15d72",
+    "BugsInPy tqdm #7": "484ef1f687d4abd20ba51fcc7023878d09241b5e38ff0d062afdca21335b4365",
+    "BugsInPy tqdm #8": "92ff9d6e882b514f05aadc623fc697f3483991c6bb066b98d5ef6e8fd442cc9b",
+    "BugsInPy tqdm #9": "03bed36f4aa2ef19177900bdb63ada97317525f45d9cf0e657c6cff83b5b3d7d"
+  }
+}

@@ -1,0 +1,41 @@
+# Environment & secrets
+.env
+backend/.env
+*.env
+*.env.local
+!.env.example
+!.env.production.example
+!frontend/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Database
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Node / Vite
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temp / Uploads
+tmp/
+uploads/
+datasets/external/
+datasets/bugsinpy/

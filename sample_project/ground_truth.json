@@ -1,0 +1,208 @@
+{
+  "dataset_name": "ReviewX AI Phase 1 Sample Project",
+  "note": "Ground-truth catalog of deliberately introduced defects. Do NOT pass this file to the AI reviewer or static analyzer during evaluation.",
+  "defects": [
+    {
+      "id": "GT-001",
+      "file": "app/auth.py",
+      "line_range": "17-18",
+      "severity": "Critical",
+      "category": "Security Vulnerability",
+      "title": "SQL Injection via string formatting",
+      "description": "User-supplied username and password hash are interpolated directly into a SQL query string using an f-string."
+    },
+    {
+      "id": "GT-002",
+      "file": "app/auth.py",
+      "line_range": "13",
+      "severity": "High",
+      "category": "Security Vulnerability",
+      "title": "Weak password hashing with MD5",
+      "description": "MD5 is cryptographically broken and unsalted; passwords should use bcrypt, scrypt, or Argon2."
+    },
+    {
+      "id": "GT-003",
+      "file": "app/auth.py",
+      "line_range": "21-22",
+      "severity": "Medium",
+      "category": "Poor Error Handling",
+      "title": "Silent exception swallowing",
+      "description": "Broad except Exception: pass hides database connectivity, schema, and runtime failures."
+    },
+    {
+      "id": "GT-004",
+      "file": "app/auth.py",
+      "line_range": "30",
+      "severity": "Critical",
+      "category": "Incorrect Conditional",
+      "title": "Authorization bypass using 'or' instead of 'and'",
+      "description": "Any active non-admin user satisfies is_active and is granted admin access."
+    },
+    {
+      "id": "GT-005",
+      "file": "app/auth.py",
+      "line_range": "38-42",
+      "severity": "Critical",
+      "category": "Security Vulnerability",
+      "title": "OS Command Injection via shell=True",
+      "description": "Interpolating folder_name into a shell command string with shell=True enables arbitrary command execution."
+    },
+    {
+      "id": "GT-006",
+      "file": "app/auth.py",
+      "line_range": "48",
+      "severity": "Critical",
+      "category": "Unsafe Input Handling",
+      "title": "Arbitrary code execution via eval()",
+      "description": "Calling eval() on raw untrusted client input allows full arbitrary code execution; use json.loads() or ast.literal_eval()."
+    },
+    {
+      "id": "GT-007",
+      "file": "app/data_processor.py",
+      "line_range": "11",
+      "severity": "High",
+      "category": "Runtime Exception",
+      "title": "Division by zero on empty samples list",
+      "description": "len(samples) is 0 when an empty list is passed, raising ZeroDivisionError."
+    },
+    {
+      "id": "GT-008",
+      "file": "app/data_processor.py",
+      "line_range": "17",
+      "severity": "Medium",
+      "category": "Logic Error",
+      "title": "Off-by-one error in sliding window range",
+      "description": "range(len(values) - window_size) omits the final valid window; it should be range(len(values) - window_size + 1)."
+    },
+    {
+      "id": "GT-009",
+      "file": "app/data_processor.py",
+      "line_range": "28-32",
+      "severity": "Medium",
+      "category": "Inefficient Algorithm",
+      "title": "Quadratic duplicate detection",
+      "description": "Nested loops plus list membership check result in O(n^3) worst-case runtime; a set reduces this to O(n)."
+    },
+    {
+      "id": "GT-010",
+      "file": "app/data_processor.py",
+      "line_range": "43",
+      "severity": "Medium",
+      "category": "Poor Error Handling",
+      "title": "Bare except clause",
+      "description": "Bare except catches SystemExit and KeyboardInterrupt; should catch ValueError specifically."
+    },
+    {
+      "id": "GT-011",
+      "file": "app/data_processor.py",
+      "line_range": "49-52",
+      "severity": "High",
+      "category": "Incorrect Conditional",
+      "title": "Shadowed elif branch in classify_score",
+      "description": "Checking score >= 50 before score >= 85 makes the 'high' branch unreachable."
+    },
+    {
+      "id": "GT-012",
+      "file": "app/billing.py",
+      "line_range": "10",
+      "severity": "High",
+      "category": "Logic Error",
+      "title": "Discount returns discount amount instead of discounted price",
+      "description": "Function returns price * (discount_percent / 100.0) instead of price * (1 - discount_percent / 100.0)."
+    },
+    {
+      "id": "GT-013",
+      "file": "app/billing.py",
+      "line_range": "25",
+      "severity": "High",
+      "category": "Incorrect Conditional",
+      "title": "Always-truthy boolean condition with string literal",
+      "description": "if tier == 'gold' or 'platinum' always evaluates to True because non-empty string 'platinum' is truthy."
+    },
+    {
+      "id": "GT-014",
+      "file": "app/billing.py",
+      "line_range": "34",
+      "severity": "High",
+      "category": "Runtime Exception",
+      "title": "Division by zero when participants <= 0",
+      "description": "split_bill divides total_amount by participants without guarding against zero or negative participant counts."
+    },
+    {
+      "id": "GT-015",
+      "file": "app/utils.py",
+      "line_range": "13",
+      "severity": "Low",
+      "category": "Code Quality",
+      "title": "Unreachable statement after return",
+      "description": "return 'unreachable fallback' can never execute because both branches already return."
+    },
+    {
+      "id": "GT-016",
+      "file": "app/utils.py",
+      "line_range": "16",
+      "severity": "Medium",
+      "category": "Code Quality",
+      "title": "Mutable default argument",
+      "description": "tags: List[str] = [] is shared across invocations; default should be None."
+    },
+    {
+      "id": "GT-017",
+      "file": "app/utils.py",
+      "line_range": "27",
+      "severity": "Medium",
+      "category": "Incorrect Conditional",
+      "title": "Tautological range condition using 'or' instead of 'and'",
+      "description": "value > 0 or value <= 100 is always True for any real number; should use 'and'."
+    },
+    {
+      "id": "GT-018",
+      "file": "app/utils.py",
+      "line_range": "32-34",
+      "severity": "High",
+      "category": "Runtime Exception",
+      "title": "Potentially uninitialized local variable 'result'",
+      "description": "result is only assigned when key in config is True; otherwise return result raises UnboundLocalError."
+    }
+  ],
+  "cross_file_defects": [
+    {
+      "id": "CF-001",
+      "file": "app/payment_service.py",
+      "related_files": ["app/payment_service.py", "app/user_service.py"],
+      "line_range": "16-17",
+      "severity": "High",
+      "category": "Runtime Exception",
+      "title": "Unchecked None return from authenticate_user",
+      "description": "user_service.authenticate_user() returns None when authentication fails, but payment_service.process_payment() immediately indexes user['id'] without checking for None."
+    },
+    {
+      "id": "CF-002",
+      "file": "app/payment_service.py",
+      "related_files": ["app/payment_service.py", "app/billing.py"],
+      "line_range": "28",
+      "severity": "Critical",
+      "category": "Runtime Exception",
+      "title": "Cross-file signature mismatch calling apply_discount",
+      "description": "payment_service.charge_discounted_order() passes 3 positional arguments (amount, discount_percent, 'USD') to billing.apply_discount(price, discount_percent), raising TypeError."
+    },
+    {
+      "id": "CF-003",
+      "file": "app/payment_service.py",
+      "related_files": ["app/payment_service.py", "app/user_service.py"],
+      "line_range": "39-40",
+      "severity": "High",
+      "category": "Poor Error Handling",
+      "title": "Cross-file authorization/service failure masked as success",
+      "description": "refund_transaction() catches Exception raised after calling authenticate_user() / check_billing_permission() and returns {'status': 'ok'}, hiding unauthorized or failed refunds."
+    }
+  ],
+  "architectural_observations": [
+    {
+      "id": "ARCH-001",
+      "type": "circular_import",
+      "files": ["app/user_service.py", "app/payment_service.py"],
+      "description": "user_service.audit_user_payments lazily imports payment_service.build_receipt_label while payment_service imports user_service at module scope. Architectural observation only, not automatically defective."
+    }
+  ]
+}

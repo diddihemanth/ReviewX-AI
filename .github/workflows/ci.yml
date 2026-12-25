@@ -1,0 +1,43 @@
+name: ReviewX AI CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  backend-tests:
+    name: Backend Deterministic Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Run full deterministic pytest suite (no API keys required)
+        env:
+          APP_ENV: test
+          DATABASE_URL: sqlite:///./ci_test.db
+        run: python -m pytest backend/tests -v --tb=short
+
+  frontend-build:
+    name: Frontend Type-Check & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install frontend dependencies
+        run: npm install --prefix frontend
+
+      - name: Type-check & production Vite build
+        run: npm run build --prefix frontend

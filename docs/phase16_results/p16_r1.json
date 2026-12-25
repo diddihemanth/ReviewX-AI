@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-25T13:32:43.135593+00:00",
+  "tag": "p16_r1",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_sha256": "c34f75c3a9c6ffa81e3df968739f861381733387257c4378c32cdf05d8579853",
+  "modes": {
+    "p16-A-hard": {
+      "mode": "hard_reject",
+      "done": 26,
+      "tp": 7,
+      "fp": 30,
+      "fn": 45,
+      "verified": 35,
+      "nhr": 3,
+      "rejected": 113,
+      "downgraded": 0,
+      "tok": 1001177,
+      "precision": 0.1892,
+      "recall": 0.1346,
+      "f1": 0.1573,
+      "median_ms": 16089.5
+    },
+    "p16-B-soft": {
+      "mode": "soft_downgrade",
+      "done": 26,
+      "tp": 7,
+      "fp": 61,
+      "fn": 45,
+      "verified": 33,
+      "nhr": 37,
+      "rejected": 72,
+      "downgraded": 33,
+      "tok": 1000094,
+      "precision": 0.1029,
+      "recall": 0.1346,
+      "f1": 0.1166,
+      "median_ms": 16321.0
+    },
+    "p16-C-cal": {
+      "mode": "calibrated",
+      "done": 26,
+      "tp": 8,
+      "fp": 62,
+      "fn": 44,
+      "verified": 33,
+      "nhr": 38,
+      "rejected": 74,
+      "downgraded": 34,
+      "tok": 981349,
+      "precision": 0.1143,
+      "recall": 0.1538,
+      "f1": 0.1311,
+      "median_ms": 16396.0
+    }
+  }
+}

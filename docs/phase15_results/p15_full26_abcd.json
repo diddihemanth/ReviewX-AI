@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-12-24T08:28:41.318600+00:00",
+  "tag": "p15_full26_abcd",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_sha256": "c34f75c3a9c6ffa81e3df968739f861381733387257c4378c32cdf05d8579853",
+  "configs": {
+    "p15-A": {
+      "label": "Optimized Static AST (%-format fix)",
+      "done": 26,
+      "tp": 1,
+      "fp": 24,
+      "fn": 51,
+      "tok": 0,
+      "in_tok": 0,
+      "out_tok": 0,
+      "precision": 0.04,
+      "recall": 0.0192,
+      "f1": 0.0259,
+      "median_ms": 43.0,
+      "malformed_failures": 0
+    },
+    "p15-B": {
+      "label": "Gemini Structured Output Only",
+      "done": 26,
+      "tp": 4,
+      "fp": 31,
+      "fn": 48,
+      "tok": 266138,
+      "in_tok": 253790,
+      "out_tok": 12348,
+      "precision": 0.1143,
+      "recall": 0.0769,
+      "f1": 0.0919,
+      "median_ms": 3418.0,
+      "malformed_failures": 0
+    },
+    "p15-C": {
+      "label": "Static AST + Gemini Structured Output",
+      "done": 26,
+      "tp": 5,
+      "fp": 51,
+      "fn": 47,
+      "tok": 266290,
+      "in_tok": 253790,
+      "out_tok": 12500,
+      "precision": 0.0893,
+      "recall": 0.0962,
+      "f1": 0.0926,
+      "median_ms": 4304.0,
+      "malformed_failures": 0
+    },
+    "p15-D": {
+      "label": "Structured Output + Function-Scoped Context",
+      "done": 26,
+      "tp": 4,
+      "fp": 47,
+      "fn": 48,
+      "tok": 228757,
+      "in_tok": 218060,
+      "out_tok": 10697,
+      "precision": 0.0784,
+      "recall": 0.0769,
+      "f1": 0.0776,
+      "median_ms": 3414.0,
+      "malformed_failures": 0
+    }
+  },
+  "failed": [
+    {
+      "dataset": "BugsInPy httpie #3",
+      "config_id": "p15-B",
+      "error": "Provider failed [quota_exceeded]: Provider quota exceeded (HTTP 429). Retry later or check API quota. Provider detail: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate"
+    },
+    {
+      "dataset": "BugsInPy httpie #3",
+      "config_id": "p15-C",
+      "error": "Provider failed [quota_exceeded]: Provider quota exceeded (HTTP 429). Retry later or check API quota. Provider detail: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate"
+    },
+    {
+      "dataset": "BugsInPy httpie #3",
+      "config_id": "p15-D",
+      "error": "HTTPStatusError: Client error '429 Too Many Requests' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+    },
+    {
+      "dataset": "BugsInPy httpie #4",
+      "config_id": "p15-B",
+      "error": "Provider failed [quota_exceeded]: Provider quota exceeded (HTTP 429). Retry later or check API quota. Provider detail: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate"
+    },
+    {
+      "dataset": "BugsInPy httpie #4",
+      "config_id": "p15-C",
+      "error": "Provider failed [quota_exceeded]: Provider quota exceeded (HTTP 429). Retry later or check API quota. Provider detail: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate"
+    }
+  ]
+}

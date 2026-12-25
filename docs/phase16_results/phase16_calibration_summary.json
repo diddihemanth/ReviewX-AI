@@ -1,0 +1,237 @@
+{
+  "generated_at": "2026-12-25T13:57:06.871468+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "phase_1_to_15_experiments_intact": 272,
+  "full26_repeat1": {
+    "p16-A-hard": {
+      "config_id": "p16-A-hard",
+      "verification_mode": "hard_reject",
+      "done": 26,
+      "failed": 0,
+      "lw": {
+        "tp": 7,
+        "fp": 30,
+        "fn": 45,
+        "cf_tp": 0,
+        "cf_gt": 14,
+        "precision": 0.1892,
+        "recall": 0.1346,
+        "f1": 0.1573,
+        "cf_recall": 0.0
+      },
+      "fl": {
+        "tp": 9,
+        "fp": 27,
+        "fn": 48,
+        "cf_tp": 2,
+        "cf_gt": 16,
+        "precision": 0.25,
+        "recall": 0.1579,
+        "f1": 0.1936,
+        "cf_recall": 0.125
+      },
+      "verified": 35,
+      "nhr": 3,
+      "rejected": 113,
+      "downgraded": 0,
+      "downgraded_gt_hits": 0,
+      "rejected_gt_hits": 2,
+      "preds_total": 151,
+      "dups": 1,
+      "hall": 0,
+      "invL": 0,
+      "in_tok": 960813,
+      "out_tok": 40364,
+      "tok": 1001177,
+      "rejection_rate": 0.7483,
+      "soft_downgrade_rate": 0.0,
+      "verified_rate": 0.2318,
+      "duplicate_rate": 0.0066,
+      "invalid_path_rate": 0.0,
+      "median_ms": 16089.5
+    },
+    "p16-B-soft": {
+      "config_id": "p16-B-soft",
+      "verification_mode": "soft_downgrade",
+      "done": 26,
+      "failed": 0,
+      "lw": {
+        "tp": 7,
+        "fp": 61,
+        "fn": 45,
+        "cf_tp": 1,
+        "cf_gt": 14,
+        "precision": 0.1029,
+        "recall": 0.1346,
+        "f1": 0.1166,
+        "cf_recall": 0.0714
+      },
+      "fl": {
+        "tp": 11,
+        "fp": 53,
+        "fn": 46,
+        "cf_tp": 4,
+        "cf_gt": 16,
+        "precision": 0.1719,
+        "recall": 0.193,
+        "f1": 0.1818,
+        "cf_recall": 0.25
+      },
+      "verified": 33,
+      "nhr": 37,
+      "rejected": 72,
+      "downgraded": 33,
+      "downgraded_gt_hits": 4,
+      "rejected_gt_hits": 0,
+      "preds_total": 142,
+      "dups": 0,
+      "hall": 0,
+      "invL": 0,
+      "in_tok": 961771,
+      "out_tok": 38323,
+      "tok": 1000094,
+      "rejection_rate": 0.507,
+      "soft_downgrade_rate": 0.2324,
+      "verified_rate": 0.2324,
+      "duplicate_rate": 0.0,
+      "invalid_path_rate": 0.0,
+      "median_ms": 16321.0
+    },
+    "p16-C-cal": {
+      "config_id": "p16-C-cal",
+      "verification_mode": "calibrated",
+      "done": 26,
+      "failed": 0,
+      "lw": {
+        "tp": 8,
+        "fp": 62,
+        "fn": 44,
+        "cf_tp": 1,
+        "cf_gt": 14,
+        "precision": 0.1143,
+        "recall": 0.1538,
+        "f1": 0.1311,
+        "cf_recall": 0.0714
+      },
+      "fl": {
+        "tp": 17,
+        "fp": 51,
+        "fn": 40,
+        "cf_tp": 4,
+        "cf_gt": 16,
+        "precision": 0.25,
+        "recall": 0.2982,
+        "f1": 0.272,
+        "cf_recall": 0.25
+      },
+      "verified": 33,
+      "nhr": 38,
+      "rejected": 74,
+      "downgraded": 34,
+      "downgraded_gt_hits": 1,
+      "rejected_gt_hits": 0,
+      "preds_total": 145,
+      "dups": 1,
+      "hall": 0,
+      "invL": 0,
+      "in_tok": 944548,
+      "out_tok": 36801,
+      "tok": 981349,
+      "rejection_rate": 0.5103,
+      "soft_downgrade_rate": 0.2345,
+      "verified_rate": 0.2276,
+      "duplicate_rate": 0.0069,
+      "invalid_path_rate": 0.0,
+      "median_ms": 16396.0
+    }
+  },
+  "paired_6bug_2repeat_stability": {
+    "p16-A-hard": {
+      "bugs": 6,
+      "repeats_completed": 2,
+      "f1_values": [
+        0.2222,
+        0.1481
+      ],
+      "mean_f1": 0.1852,
+      "stdev_f1": 0.0524,
+      "min_f1": 0.1481,
+      "max_f1": 0.2222,
+      "mean_precision": 0.2777,
+      "mean_recall": 0.1389,
+      "gt_hit_jaccard": 0.6667,
+      "finding_location_jaccard": 0.2667
+    },
+    "p16-B-soft": {
+      "bugs": 6,
+      "repeats_completed": 2,
+      "f1_values": [
+        0.1818,
+        0.1875
+      ],
+      "mean_f1": 0.1846,
+      "stdev_f1": 0.004,
+      "min_f1": 0.1818,
+      "max_f1": 0.1875,
+      "mean_precision": 0.2072,
+      "mean_recall": 0.1667,
+      "gt_hit_jaccard": 0.5,
+      "finding_location_jaccard": 0.4091
+    },
+    "p16-C-cal": {
+      "bugs": 6,
+      "repeats_completed": 2,
+      "f1_values": [
+        0.1715,
+        0.125
+      ],
+      "mean_f1": 0.1482,
+      "stdev_f1": 0.0329,
+      "min_f1": 0.125,
+      "max_f1": 0.1715,
+      "mean_precision": 0.1597,
+      "mean_recall": 0.1389,
+      "gt_hit_jaccard": 0.6667,
+      "finding_location_jaccard": 0.375
+    }
+  },
+  "paired_4bug_pilot_vs_r1_stability": {
+    "p16-A-hard": {
+      "f1_values": [
+        0.2609,
+        0.3636
+      ],
+      "mean_f1": 0.3123,
+      "stdev_f1": 0.0726,
+      "gt_hit_jaccard": 0.75
+    },
+    "p16-B-soft": {
+      "f1_values": [
+        0.2222,
+        0.2857
+      ],
+      "mean_f1": 0.254,
+      "stdev_f1": 0.0449,
+      "gt_hit_jaccard": 0.75
+    },
+    "p16-C-cal": {
+      "f1_values": [
+        0.16,
+        0.24
+      ],
+      "mean_f1": 0.2,
+      "stdev_f1": 0.0566,
+      "gt_hit_jaccard": 0.6667
+    }
+  },
+  "repeat2_completed_bugs": [
+    "BugsInPy PySnooper #1",
+    "BugsInPy PySnooper #2",
+    "BugsInPy PySnooper #3",
+    "BugsInPy cookiecutter #1",
+    "BugsInPy cookiecutter #2",
+    "BugsInPy cookiecutter #3"
+  ],
+  "repeat2_quota_blocked_after_bug": "BugsInPy cookiecutter #3",
+  "repeat3_status": "blocked_by_gemini_daily_quota_429"
+}

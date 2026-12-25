@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-12-24T08:37:35.997153+00:00",
+  "tag": "p15_full26_e",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_sha256": "c34f75c3a9c6ffa81e3df968739f861381733387257c4378c32cdf05d8579853",
+  "configs": {
+    "p15-E": {
+      "label": "Full Optimized Pipeline (MA + Improved Verify)",
+      "done": 26,
+      "tp": 1,
+      "fp": 11,
+      "fn": 51,
+      "tok": 946119,
+      "in_tok": 915351,
+      "out_tok": 30768,
+      "precision": 0.0833,
+      "recall": 0.0192,
+      "f1": 0.0312,
+      "median_ms": 17319.0,
+      "malformed_failures": 0
+    }
+  },
+  "failed": []
+}

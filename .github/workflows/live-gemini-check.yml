@@ -1,0 +1,26 @@
+name: Manual Live Gemini Readiness Check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  gemini-readiness:
+    name: Probe Gemini Live Readiness
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Probe Gemini provider (never prints secrets)
+        env:
+          LLM_PROVIDER: gemini
+          LLM_MODEL: gemini-3.5-flash-lite
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python -c "import sys, json; sys.path.insert(0, 'backend'); from app.core.config import get_settings; from app.benchmarking.live_validator import validate_live_provider; r = validate_live_provider(get_settings(), 'gemini', probe_connectivity=True); print(json.dumps(r, indent=2)); sys.exit(0 if r.get('ready_for_live') else 1)"

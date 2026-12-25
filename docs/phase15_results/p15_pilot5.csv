@@ -1,0 +1,21 @@
+experiment_id,dataset_name,dataset_checksum,config_id,status,tp,fp,fn,precision,recall,f1,duration_ms,input_tokens,output_tokens,total_tokens
+exp-8342e9a10d,BugsInPy PySnooper #1,bca2159f765be2af4499b60de56558dd4fe464adfbedec36e51117ad9f97fb1c,p15-A,completed,0,2,2,0.0,0.0,0.0,32,0,0,0
+exp-8342e9a10d,BugsInPy PySnooper #1,bca2159f765be2af4499b60de56558dd4fe464adfbedec36e51117ad9f97fb1c,p15-B,completed,1,0,1,1.0,0.5,0.6667,5176,6955,271,7226
+exp-8342e9a10d,BugsInPy PySnooper #1,bca2159f765be2af4499b60de56558dd4fe464adfbedec36e51117ad9f97fb1c,p15-C,completed,0,5,2,0.0,0.0,0.0,3163,6955,796,7751
+exp-8342e9a10d,BugsInPy PySnooper #1,bca2159f765be2af4499b60de56558dd4fe464adfbedec36e51117ad9f97fb1c,p15-D,completed,0,2,2,0.0,0.0,0.0,5319,11169,260,11429
+exp-7fc1792e59,BugsInPy httpie #1,25fee9b8dbc4c88bc930999ef8754c12b9acce2d57ca80b9055d5bc5d5fca235,p15-A,completed,0,0,1,0.0,0.0,0.0,61,0,0,0
+exp-7fc1792e59,BugsInPy httpie #1,25fee9b8dbc4c88bc930999ef8754c12b9acce2d57ca80b9055d5bc5d5fca235,p15-B,completed,0,1,1,0.0,0.0,0.0,5996,6476,521,6997
+exp-7fc1792e59,BugsInPy httpie #1,25fee9b8dbc4c88bc930999ef8754c12b9acce2d57ca80b9055d5bc5d5fca235,p15-C,completed,0,1,1,0.0,0.0,0.0,5481,6476,509,6985
+exp-7fc1792e59,BugsInPy httpie #1,25fee9b8dbc4c88bc930999ef8754c12b9acce2d57ca80b9055d5bc5d5fca235,p15-D,completed,0,0,1,0.0,0.0,0.0,5002,11050,45,11095
+exp-28934cf630,BugsInPy sanic #4,83e728189d57f85f2774651e913376c4a5bf3586db394c54c1202e5f8509fa49,p15-A,completed,0,0,1,0.0,0.0,0.0,78,0,0,0
+exp-28934cf630,BugsInPy sanic #4,83e728189d57f85f2774651e913376c4a5bf3586db394c54c1202e5f8509fa49,p15-B,completed,0,2,1,0.0,0.0,0.0,2591,8976,617,9593
+exp-28934cf630,BugsInPy sanic #4,83e728189d57f85f2774651e913376c4a5bf3586db394c54c1202e5f8509fa49,p15-C,completed,1,2,0,0.3333,1.0,0.5,3560,8976,1030,10006
+exp-28934cf630,BugsInPy sanic #4,83e728189d57f85f2774651e913376c4a5bf3586db394c54c1202e5f8509fa49,p15-D,completed,0,1,1,0.0,0.0,0.0,2701,12958,288,13246
+exp-38c5b0866f,BugsInPy tqdm #4,e49c4ba773434fdefa637bb98fd49797fadc4ce0d3f63deea1e22391251e0e89,p15-A,completed,0,1,1,0.0,0.0,0.0,137,0,0,0
+exp-38c5b0866f,BugsInPy tqdm #4,e49c4ba773434fdefa637bb98fd49797fadc4ce0d3f63deea1e22391251e0e89,p15-B,completed,0,1,1,0.0,0.0,0.0,6592,19712,353,20065
+exp-38c5b0866f,BugsInPy tqdm #4,e49c4ba773434fdefa637bb98fd49797fadc4ce0d3f63deea1e22391251e0e89,p15-C,completed,0,2,1,0.0,0.0,0.0,3227,19712,449,20161
+exp-38c5b0866f,BugsInPy tqdm #4,e49c4ba773434fdefa637bb98fd49797fadc4ce0d3f63deea1e22391251e0e89,p15-D,completed,0,2,1,0.0,0.0,0.0,3102,12167,315,12482
+exp-81be13e3d6,BugsInPy tqdm #7,484ef1f687d4abd20ba51fcc7023878d09241b5e38ff0d062afdca21335b4365,p15-A,completed,0,6,1,0.0,0.0,0.0,19,0,0,0
+exp-81be13e3d6,BugsInPy tqdm #7,484ef1f687d4abd20ba51fcc7023878d09241b5e38ff0d062afdca21335b4365,p15-B,completed,0,3,1,0.0,0.0,0.0,2689,3623,770,4393
+exp-81be13e3d6,BugsInPy tqdm #7,484ef1f687d4abd20ba51fcc7023878d09241b5e38ff0d062afdca21335b4365,p15-C,completed,0,7,1,0.0,0.0,0.0,2206,3623,536,4159
+exp-81be13e3d6,BugsInPy tqdm #7,484ef1f687d4abd20ba51fcc7023878d09241b5e38ff0d062afdca21335b4365,p15-D,completed,0,6,1,0.0,0.0,0.0,3134,4489,696,5185
