@@ -1,4 +1,4 @@
-# Environment & secrets
+# Environment & Secrets
 .env
 backend/.env
 *.env
@@ -25,8 +25,12 @@ htmlcov/
 
 # Node / Vite
 node_modules/
+frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+
+# Deployment
+.vercel/
 
 # OS / IDE
 .DS_Store
@@ -34,8 +38,10 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Temp / Uploads
+# Temporary Files / Uploads
 tmp/
 uploads/
+
+# External Benchmark Datasets
 datasets/external/
 datasets/bugsinpy/
