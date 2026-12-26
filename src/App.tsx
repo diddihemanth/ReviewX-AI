@@ -75,7 +75,7 @@ export default function App() {
     [pushToast]
   );
 
-  const handleRunSample = useCallback(async (useLlm = true) => {
+  const handleRunSample = useCallback(async (useLlm = false) => {
     setRunningSample(true);
     try {
       const report = await api.reviewSample(useLlm);
@@ -112,7 +112,7 @@ export default function App() {
         <DashboardPage
           onNavigate={setActivePage}
           onOpenReview={(id) => void handleOpenReview(id)}
-          onRunSample={() => void handleRunSample()}
+          onRunSample={() => void handleRunSample(false)}
           runningSample={runningSample}
         />
       )}

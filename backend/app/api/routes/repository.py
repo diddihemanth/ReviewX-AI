@@ -1,9 +1,10 @@
 """REST API routes for Repository Intelligence & cross-file reviews."""
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile, status
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
+from app.core.rate_limit import require_live_llm_access
 from app.database.connection import get_db
 from app.repository_intelligence.intelligence_service import (
     analyze_and_index_repository,
@@ -238,10 +239,12 @@ def search_code(
 @router.post("/{repository_id}/review", response_model=ReviewReport, status_code=status.HTTP_201_CREATED)
 def review_repository(
     repository_id: str,
+    request: Request,
     payload: RepositoryReviewRequest,
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ) -> ReviewReport:
+    require_live_llm_access(request, settings, payload.use_llm)
     report = run_repository_aware_review(
         db=db,
         repository_id=repository_id,

@@ -26,6 +26,7 @@ def test_settings(tmp_path: Path) -> Settings:
         app_env="test",
         database_url=f"sqlite:///{db_file.as_posix()}",
         gemini_api_key="",
+        enable_public_live_llm=True,
         enable_semgrep=False,
         sample_project_dir=sample_dir,
         max_upload_size_mb=1,

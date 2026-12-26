@@ -137,6 +137,7 @@ class HealthResponse(BaseModel):
     database: str
     llm_provider: str
     llm_configured: bool
+    public_live_llm_enabled: bool = False
     semgrep_available: bool
     version: str = "1.0.0"
 

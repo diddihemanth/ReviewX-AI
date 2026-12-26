@@ -1,11 +1,12 @@
 """Dashboard analytics and safe non-secret settings endpoints."""
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy.orm import Session
 
 from app.analyzers.static_analyzer import is_semgrep_available
 from app.benchmarking.live_validator import validate_live_provider
 from app.core.config import Settings, get_settings
+from app.core.rate_limit import require_live_llm_access
 from app.database.connection import get_db
 from app.services.llm_service import list_gemini_models
 from app.schemas.review import DashboardStatsResponse, HealthResponse, SettingsStatusResponse
@@ -29,18 +30,21 @@ def health_check(settings: Settings = Depends(get_settings)) -> HealthResponse:
         database=db_dialect,
         llm_provider=settings.llm_provider,
         llm_configured=settings.has_api_key(),
+        public_live_llm_enabled=settings.enable_public_live_llm,
         semgrep_available=is_semgrep_available(),
     )
 
 
 @router.get("/settings/provider-diagnostics")
 def provider_diagnostics(
+    request: Request,
     provider: str | None = Query(default=None),
     model: str | None = Query(default=None),
     probe: bool = Query(default=False),
     settings: Settings = Depends(get_settings),
 ):
     """Return safe, non-secret LLM provider readiness and optional live connection test."""
+    require_live_llm_access(request, settings, probe)
     return validate_live_provider(
         settings,
         provider_name=provider,
@@ -50,8 +54,12 @@ def provider_diagnostics(
 
 
 @router.get("/settings/gemini-models")
-def gemini_models_diagnostic(settings: Settings = Depends(get_settings)):
+def gemini_models_diagnostic(
+    request: Request,
+    settings: Settings = Depends(get_settings),
+):
     """Safely list generateContent-capable Gemini models available to the configured API key."""
+    require_live_llm_access(request, settings, True)
     return list_gemini_models(settings)
 
 

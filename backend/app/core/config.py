@@ -79,8 +79,8 @@ class Settings(BaseSettings):
 
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
-    # Public deployment protection & rate limiting
-    enable_public_live_llm: bool = True
+    # Public deployment protection & rate limiting (safe default: restrict public live LLM)
+    enable_public_live_llm: bool = False
     public_api_key: str = ""
     rate_limit_per_minute: int = 120
     llm_rate_limit_per_minute: int = 15

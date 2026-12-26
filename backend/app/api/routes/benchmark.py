@@ -1,6 +1,6 @@
 """REST API routes for AI Reviewer Benchmarking & Evaluation."""
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import PlainTextResponse, Response
 from sqlalchemy.orm import Session
 
@@ -65,8 +65,9 @@ from app.benchmarking.schemas import (
     ScorecardEntry,
 )
 from app.core.config import PROJECT_ROOT, Settings, get_settings
+from app.core.rate_limit import require_live_llm_access
 from app.database.connection import get_db
-from app.models.benchmark import Dataset, Experiment, ExperimentRun, ReviewerScorecard
+from app.models.benchmark import Dataset, Experiment, ExperimentConfiguration, ExperimentRun, ReviewerScorecard
 
 router = APIRouter(prefix="/benchmark", tags=["benchmarking"])
 
@@ -184,11 +185,13 @@ def compare_two_experiments(
 
 @router.get("/live-readiness")
 def check_live_readiness(
+    request: Request,
     provider: str | None = Query(default=None),
     model: str | None = Query(default=None),
     probe: bool = Query(default=False),
     settings: Settings = Depends(get_settings),
 ):
+    require_live_llm_access(request, settings, probe)
     return validate_live_provider(settings, provider_name=provider, model_name=model, probe_connectivity=probe)
 
 
@@ -219,9 +222,20 @@ def get_experiment(experiment_id: str, db: Session = Depends(get_db)) -> Experim
 @router.post("/experiments/{experiment_id}/run", response_model=ExperimentDetailResponse)
 def execute_experiment(
     experiment_id: str,
+    request: Request,
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ) -> ExperimentDetailResponse:
+    exp = db.query(Experiment).filter(Experiment.id == experiment_id).first()
+    if exp is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Experiment not found.")
+    configs = (
+        db.query(ExperimentConfiguration)
+        .filter(ExperimentConfiguration.experiment_id == experiment_id)
+        .all()
+    )
+    uses_llm = any(bool((c.spec_json or {}).get("use_llm")) for c in configs)
+    require_live_llm_access(request, settings, uses_llm)
     try:
         return run_experiment(db, experiment_id, settings)
     except ValueError as exc:

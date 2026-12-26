@@ -690,6 +690,7 @@ export interface HealthResponse {
   database: string;
   llm_provider: string;
   llm_configured: boolean;
+  public_live_llm_enabled?: boolean;
   semgrep_available: boolean;
   version: string;
 }

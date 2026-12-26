@@ -33,6 +33,10 @@ services:
       LLM_PROVIDER: gemini
       LLM_MODEL: gemini-3.5-flash-lite
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      ENABLE_PUBLIC_LIVE_LLM: ${ENABLE_PUBLIC_LIVE_LLM:-false}
+      PUBLIC_API_KEY: ${PUBLIC_API_KEY:-}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-60}
+      LLM_RATE_LIMIT_PER_MINUTE: ${LLM_RATE_LIMIT_PER_MINUTE:-10}
     ports:
       - "8000:8000"
     healthcheck:

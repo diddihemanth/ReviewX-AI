@@ -3,7 +3,7 @@
 from collections import defaultdict
 from typing import Dict, List
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.orm import Session
 
 from app.agents.orchestrator import run_multi_agent_review
@@ -20,6 +20,7 @@ from app.agents.schemas import (
     VerificationDecisionRecord,
 )
 from app.core.config import Settings, get_settings
+from app.core.rate_limit import require_live_llm_access
 from app.database.connection import get_db
 from app.models.multi_agent import (
     AgentFinding,
@@ -170,10 +171,12 @@ def update_config(
 
 @router.post("/review", response_model=MultiAgentReport, status_code=status.HTTP_201_CREATED)
 def start_multi_agent_review(
+    request: Request,
     payload: MultiAgentReviewRequest,
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ) -> MultiAgentReport:
+    require_live_llm_access(request, settings, payload.use_llm)
     config = payload.config_override or _load_config(db, settings)
 
     files = None

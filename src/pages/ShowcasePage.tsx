@@ -105,13 +105,15 @@ export function ShowcasePage({
           </button>
           <button
             type="button"
-            disabled={runningSample || !health?.llm_configured}
+            disabled={runningSample || !health?.llm_configured || !health?.public_live_llm_enabled}
             onClick={() => onRunDemo(true)}
             className="btn-secondary text-xs disabled:opacity-50"
             title={
-              health?.llm_configured
-                ? "Runs sample project through static AST + live Gemini"
-                : "Configure GEMINI_API_KEY in .env to run live Gemini review"
+              !health?.llm_configured
+                ? "Configure GEMINI_API_KEY in backend environment to run live Gemini review"
+                : !health?.public_live_llm_enabled
+                  ? "Live Gemini is restricted on this public deployment to protect API quota"
+                  : "Runs sample project through static AST + live Gemini"
             }
           >
             <Sparkles className="h-3.5 w-3.5" />

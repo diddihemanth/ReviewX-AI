@@ -52,9 +52,10 @@ def require_live_llm_access(request: Request, settings: Settings, use_llm: bool)
     """Protect live Gemini API quota on public deployments.
 
     - Deterministic requests (use_llm=False) are ALWAYS allowed without credentials.
-    - When enable_public_live_llm=True (local dev default), live calls proceed normally.
-    - When enable_public_live_llm=False (recommended public prod default), a valid
-      X-ReviewX-Key matching PUBLIC_API_KEY is required; otherwise HTTP 403 is returned.
+    - When enable_public_live_llm=False (safe default), a valid X-ReviewX-Key matching
+      PUBLIC_API_KEY is required; otherwise HTTP 403 is returned.
+    - When enable_public_live_llm=True (explicit local dev opt-in), live calls proceed
+      subject to per-IP rate limiting.
     """
     if not use_llm:
         return
