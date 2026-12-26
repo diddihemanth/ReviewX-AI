@@ -344,7 +344,7 @@ export function MultiAgentPage({ onNotify }: MultiAgentPageProps) {
               </h2>
               <p className="mt-1 text-xs text-slate-400">
                 Dispatch specialized Logic, Security, Performance, Test Generation, and Verification
-                agents over Phase 2 repository context.
+                agents over indexed repository context.
               </p>
             </div>
             <button
@@ -425,7 +425,7 @@ export function MultiAgentPage({ onNotify }: MultiAgentPageProps) {
           {config.enable_verification && (
             <div className="max-w-sm">
               <label className="mb-1 block text-[11px] font-medium text-slate-400">
-                Verification Policy (Phase 16)
+                Verification Policy
               </label>
               <select
                 value={config.verification_mode ?? "calibrated"}

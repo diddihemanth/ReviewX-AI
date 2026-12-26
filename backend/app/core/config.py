@@ -79,7 +79,7 @@ class Settings(BaseSettings):
 
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
-    # Public deployment protection & rate limiting (Phase 18)
+    # Public deployment protection & rate limiting
     enable_public_live_llm: bool = True
     public_api_key: str = ""
     rate_limit_per_minute: int = 120
@@ -116,7 +116,7 @@ class Settings(BaseSettings):
     enable_semgrep: bool = True
     semgrep_timeout_seconds: int = 30
 
-    # Repository Intelligence & Embeddings (Phase 2)
+    # Repository Intelligence & Embeddings
     embedding_provider: str = "local"  # local | gemini
     embedding_model: str = "tfidf-lsa-local-v1"
     embedding_dimensions: int = 128
@@ -125,7 +125,7 @@ class Settings(BaseSettings):
     max_repo_files: int = 200
     max_repo_total_chars: int = 1_500_000
 
-    # Multi-Agent Review System (Phase 3)
+    # Multi-Agent Review System
     multi_agent_mode: str = "sequential"  # sequential | parallel
     multi_agent_max_concurrency: int = 3
     multi_agent_timeout_seconds: int = 45

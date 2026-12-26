@@ -239,7 +239,7 @@ def main() -> int:
                 time.sleep(args.sleep_between)
 
         # Quick aggregate printout directly from SQLite
-        out_dir = ROOT / "docs" / "phase15_results"
+        out_dir = ROOT / "docs" / "evaluation" / "baseline"
         out_dir.mkdir(parents=True, exist_ok=True)
         by_cfg: Dict[str, Dict[str, Any]] = {}
         csv_rows: List[Dict[str, Any]] = []

@@ -177,7 +177,7 @@ def main() -> int:
                 time.sleep(args.sleep_between)
 
         # Quick summary from SQLite
-        out_dir = ROOT / "docs" / "phase16_results"
+        out_dir = ROOT / "docs" / "evaluation" / "verification"
         out_dir.mkdir(parents=True, exist_ok=True)
         by_mode: Dict[str, Dict[str, Any]] = {}
         csv_rows: List[Dict[str, Any]] = []

@@ -1,4 +1,4 @@
-"""Strict Pydantic schemas for Phase 3 Multi-Agent AI Code Review."""
+"""Strict Pydantic schemas for Multi-Agent AI Code Review."""
 
 from datetime import datetime
 from enum import Enum
@@ -44,7 +44,7 @@ class ExecutionMode(str, Enum):
 
 
 class VerificationMode(str, Enum):
-    """Configurable verification strictness policy (Phase 16)."""
+    """Configurable verification strictness policy."""
 
     HARD_REJECT = "hard_reject"
     SOFT_DOWNGRADE = "soft_downgrade"

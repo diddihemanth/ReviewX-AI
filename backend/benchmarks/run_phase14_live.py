@@ -510,7 +510,7 @@ def main() -> int:
         summary = export_phase14_results(
             db=db,
             experiment_ids=exp_ids,
-            out_dir=ROOT / "docs" / "phase14_results",
+            out_dir=ROOT / "docs" / "evaluation" / "bugs_in_py",
             run_tag=mode_label,
             model_name=readiness["model"],
             prompt_checksum=prompt_checksum,

@@ -1,4 +1,4 @@
-"""Phase 8 rule-level false-positive & defect-classification analysis."""
+"""Rule-level false-positive & defect-classification analysis."""
 
 import collections
 from typing import Any, Dict, List

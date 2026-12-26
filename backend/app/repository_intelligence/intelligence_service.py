@@ -1,4 +1,4 @@
-"""Orchestration service for Phase 2 Repository Intelligence indexing, queries, and cross-file reviews."""
+"""Orchestration service for Repository Intelligence indexing, queries, and cross-file reviews."""
 
 from datetime import datetime, timezone
 import logging
@@ -649,7 +649,7 @@ def run_repository_aware_review(
     provider_override: Optional[LLMProvider] = None,
     raise_on_llm_error: bool = False,
 ) -> Optional[ReviewReport]:
-    """Run Phase 1 AST analysis + Phase 2 cross-file analysis + context-enriched LLM review."""
+    """Run AST static analysis + cross-file analysis + context-enriched LLM review."""
     repo_row = db.query(Repository).filter(Repository.id == repository_id).first()
     if repo_row is None:
         return None
@@ -673,13 +673,13 @@ def run_repository_aware_review(
     source_map = build_source_map(extracted)
     warnings: List[str] = []
 
-    # 1. Phase 1 static AST analysis (+ optional Semgrep)
+    # 1. Static AST analysis (+ optional Semgrep)
     static_findings, complexity_metrics, semgrep_used, static_warnings = run_static_analysis(
         extracted, settings
     )
     warnings.extend(static_warnings)
 
-    # 2. Phase 2 deterministic cross-file defect analysis
+    # 2. Deterministic cross-file defect analysis
     indexed_files = index_files(extracted)
     parsed_repo = parse_repository(repo_row.name, indexed_files)
     all_symbols: List[SymbolInfo] = []
@@ -721,7 +721,7 @@ def run_repository_aware_review(
             if not provider.is_configured:
                 warnings.append(
                     f"LLM provider '{provider.provider_name}' is not configured (missing API key in .env). "
-                    "Completed repository-aware review using Phase 1 AST + Phase 2 cross-file static analysis."
+                    "Completed repository-aware review using AST + cross-file static analysis."
                 )
             else:
                 cross_prompt = (

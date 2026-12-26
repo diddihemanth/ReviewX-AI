@@ -55,7 +55,7 @@ def _enum_val(value) -> str:
 
 
 def _static_to_candidates(findings: List[Finding], agent_name: str, prefix: str) -> List[CandidateAgentFinding]:
-    """Convert deterministic Phase 1/2 static findings into candidate records for consolidation."""
+    """Convert deterministic static findings into candidate records for consolidation."""
     items: List[CandidateAgentFinding] = []
     for idx, f in enumerate(findings, start=1):
         status = (
@@ -91,7 +91,7 @@ def _static_to_candidates(findings: List[Finding], agent_name: str, prefix: str)
 
 
 def _consolidated_to_phase1_dict(item) -> dict:
-    """Project a ConsolidatedFinding into the existing Phase 1/2 Finding schema for unified History/Dashboard."""
+    """Project a ConsolidatedFinding into the unified Finding schema for History/Dashboard."""
     sev_map = {
         "Critical": "Critical",
         "High": "High",
@@ -197,7 +197,7 @@ def run_multi_agent_review(
     use_llm: bool = True,
     provider_overrides: Optional[Dict[str, LLMProvider]] = None,
 ) -> MultiAgentReport:
-    """Execute the controlled Phase 3 Multi-Agent review workflow and persist full telemetry."""
+    """Execute the controlled Multi-Agent review workflow and persist full telemetry."""
     started = time.perf_counter()
     review_id = f"rev-{uuid.uuid4().hex[:12]}"
     clean_name = sanitize_identifier(project_name, fallback="Multi-Agent Review")
@@ -226,7 +226,7 @@ def run_multi_agent_review(
         if not files:
             raise ValueError("Either repository_id or source files must be provided.")
         extracted = files
-        # Index into repository tables so Phase 2 context builder works uniformly
+        # Index into repository tables so context builder works uniformly
         temp_repo = analyze_and_index_repository(
             db=db,
             files=extracted,
@@ -241,7 +241,7 @@ def run_multi_agent_review(
 
     agent_records: List[AgentExecutionRecord] = []
 
-    # Stage 1: Phase 1 Static Analysis + Phase 2 Cross-File Static Analysis
+    # Stage 1: Static AST Analysis + Cross-File Static Analysis
     t_static = time.perf_counter()
     static_started = datetime.now(timezone.utc)
     static_findings, complexity_metrics, semgrep_used, static_warnings = run_static_analysis(extracted, settings)
@@ -281,7 +281,7 @@ def run_multi_agent_review(
             completed_at=datetime.now(timezone.utc),
             duration_ms=max(1, int((time.perf_counter() - t_static) * 1000)),
             findings_count=len(all_static),
-            summary=f"Phase 1 AST ({len(static_findings)}) + Phase 2 cross-file ({len(cross_file_findings)}) findings.",
+            summary=f"Static AST ({len(static_findings)}) + cross-file ({len(cross_file_findings)}) findings.",
         )
     )
 
@@ -476,7 +476,7 @@ def run_multi_agent_review(
         f"{cons.disagreement_count} disagreement(s))."
     )
 
-    # Persist into unified Phase 1 reviews table for History & Dashboard compatibility
+    # Persist into unified reviews table for History & Dashboard compatibility
     p1_findings_dicts = [_consolidated_to_phase1_dict(f) for f in cons.consolidated]
     p1_models = [Finding.model_validate(d) for d in p1_findings_dicts]
     sev_counts, cat_counts, file_counts = compute_counts(p1_models)

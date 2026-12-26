@@ -29,7 +29,7 @@ _BUILTIN_NAMES: Set[str] = set(dir(builtins)) | {
     "__cached__",
 }
 
-# Explicit Phase 8 rule registry separating confirmed defects, potential risks, and code-quality observations.
+# Explicit rule registry separating confirmed defects, potential risks, and code-quality observations.
 RULE_CLASSIFICATION: Dict[str, str] = {
     "AST-SYNTAX-ERROR": "confirmed_defect",
     "AST-SQLI": "confirmed_defect",
@@ -435,7 +435,7 @@ class _FileASTInspector:
         return self.findings
 
     def _inspect_function(self, func: ast.FunctionDef | ast.AsyncFunctionDef) -> None:
-        # Complexity indicator (Phase 8: code-quality observation, NEVER a confirmed bug)
+        # Complexity indicator (code-quality observation, NEVER a confirmed bug)
         complexity = _cyclomatic_complexity(func)
         if complexity >= 10:
             self._add(

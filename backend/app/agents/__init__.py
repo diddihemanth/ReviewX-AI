@@ -1,1 +1,1 @@
-"""Versioned prompt templates for ReviewX AI Phase 3 specialized agents."""
+"""Versioned prompt templates for ReviewX AI specialized reviewer agents."""

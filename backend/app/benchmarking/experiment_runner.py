@@ -84,7 +84,7 @@ def default_benchmark_presets() -> List[ReviewerConfigSpec]:
         ReviewerConfigSpec(
             config_id="cfg-A",
             preset=ConfigPreset.A_STATIC,
-            label="Phase 1 Static Analysis",
+            label="Static Analysis",
             description="Deterministic Python AST analysis only.",
             use_repository_context=False,
             use_multi_agent=False,
@@ -97,7 +97,7 @@ def default_benchmark_presets() -> List[ReviewerConfigSpec]:
         ReviewerConfigSpec(
             config_id="cfg-B",
             preset=ConfigPreset.B_SINGLE_LLM,
-            label="Phase 1 + Single LLM",
+            label="Static + Single LLM",
             description="Single-pass LLM review merged with static AST findings.",
             use_repository_context=False,
             use_multi_agent=False,
@@ -110,7 +110,7 @@ def default_benchmark_presets() -> List[ReviewerConfigSpec]:
         ReviewerConfigSpec(
             config_id="cfg-C",
             preset=ConfigPreset.C_REPO_INTEL,
-            label="Phase 1 + Phase 2 Repo Intel",
+            label="Static + Repo Intel",
             description="AST plus deterministic cross-file symbol/contract/call-graph analysis.",
             use_repository_context=True,
             use_multi_agent=False,
@@ -124,7 +124,7 @@ def default_benchmark_presets() -> List[ReviewerConfigSpec]:
             config_id="cfg-D",
             preset=ConfigPreset.D_MULTI_AGENT,
             label="Multi-Agent (No Verification)",
-            description="Logic, Security, and Performance agents over Phase 2 repository context.",
+            description="Logic, Security, and Performance agents over indexed repository context.",
             use_repository_context=True,
             use_multi_agent=True,
             enable_verification=False,
@@ -138,7 +138,7 @@ def default_benchmark_presets() -> List[ReviewerConfigSpec]:
             config_id="cfg-E",
             preset=ConfigPreset.E_MULTI_AGENT_VERIFY,
             label="Multi-Agent + Verification",
-            description="Full Phase 3 pipeline with adversarial Verification Agent.",
+            description="Full multi-agent pipeline with adversarial Verification Agent.",
             use_repository_context=True,
             use_multi_agent=True,
             enable_verification=True,
@@ -152,7 +152,7 @@ def default_benchmark_presets() -> List[ReviewerConfigSpec]:
 
 
 def empirical_benchmark_presets() -> List[ReviewerConfigSpec]:
-    """Return Phase 6 controlled Configurations A-F (includes pure Single LLM Only)."""
+    """Return controlled Configurations A-F (includes pure Single LLM Only)."""
     return [
         ReviewerConfigSpec(
             config_id="emp-A",
@@ -214,7 +214,7 @@ def empirical_benchmark_presets() -> List[ReviewerConfigSpec]:
             config_id="emp-E",
             preset=ConfigPreset.E_MULTI_AGENT_VERIFY,
             label="Repo Intel + Multi-Agent",
-            description="Logic, Security, and Performance agents over Phase 2 repository context.",
+            description="Logic, Security, and Performance agents over indexed repository context.",
             use_static_analysis=True,
             use_repository_context=True,
             use_multi_agent=True,
@@ -229,7 +229,7 @@ def empirical_benchmark_presets() -> List[ReviewerConfigSpec]:
             config_id="emp-F",
             preset=ConfigPreset.F_CUSTOM,
             label="Repo Intel + Multi-Agent + Verification",
-            description="Full Phase 3 pipeline with adversarial Verification Agent.",
+            description="Full multi-agent pipeline with adversarial Verification Agent.",
             use_static_analysis=True,
             use_repository_context=True,
             use_multi_agent=True,
@@ -600,7 +600,7 @@ def _execute_single_config_run(
         )
         return preds, nature, cl.model_dump(mode="json"), None, rejected_outputs
 
-    # Case 3: Phase 1 Static (A), Pure Single LLM (emp-B), or Static + Single LLM
+    # Case 3: Static (A), Pure Single LLM (emp-B), or Static + Single LLM
     static_findings = []
     static_ms = 0
     if spec.use_static_analysis:

@@ -1,4 +1,4 @@
-"""Strict Pydantic schemas for Phase 4 benchmarking, experiments, metrics, scorecards, and reports."""
+"""Strict Pydantic schemas for benchmarking, experiments, metrics, scorecards, and reports."""""
 
 from datetime import datetime
 from enum import Enum
@@ -175,7 +175,7 @@ class PredictedFindingRecord(BaseModel):
     has_invalid_line: bool = False
     rule_id: Optional[str] = None
     defect_classification: str = "potential_risk"
-    # Phase 16 candidate audit telemetry (optional, backward compatible)
+    # Candidate audit telemetry (optional, backward compatible)
     verification_reason: str = ""
     verified_by: Optional[str] = None
     confidence_before_verification: Optional[float] = None

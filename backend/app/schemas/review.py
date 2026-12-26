@@ -94,7 +94,7 @@ class ReviewReport(ReviewSummary):
     source_files: List[SourceFileEntry] = Field(default_factory=list)
     warnings: List[str] = Field(default_factory=list)
     metrics: Dict[str, Any] = Field(default_factory=dict)
-    # Phase 2 optional repository intelligence metadata
+    # Optional repository intelligence metadata
     repository_id: Optional[str] = None
     repository_context: Optional[Dict[str, Any]] = None
 

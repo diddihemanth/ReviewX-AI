@@ -23,6 +23,6 @@ Start the FastAPI backend (`:8000`) and Vite frontend (`:5173`) per [docs/SETUP.
 1. Open **Multi-Agent Review** to inspect Logic, Security, Performance, Test Generation, and Verification agent roles and sequential/parallel execution.
 2. Open **Benchmarking & Research**:
    - Inspect **Live Provider Readiness** (honestly shows `missing_credentials` without fake mock fallback).
-   - Compare immutable **Phase 7** vs. **Phase 8** BugsInPy experiments (`AST-UNDEFINED-NAME` dropped from `95` FPs → `0` FPs via pure Python LEGB scope analysis).
+   - Compare baseline vs. LEGB scope-aware BugsInPy experiments (`AST-UNDEFINED-NAME` false positives reduced from `95` → `0` via pure Python LEGB scope analysis).
    - Preview a unified diff in **Datasets & Prompts → Patch GT Previewer** to see automatic `ambiguous` flagging on pure-addition hunks.
    - Download a reproducible **Research Package (`.zip`)** containing CSV/JSON results, error analysis, agent contributions, and an honest draft paper.

@@ -1,4 +1,4 @@
-"""SQLAlchemy ORM models for Phase 3 Multi-Agent execution metadata & decisions."""
+"""SQLAlchemy ORM models for Multi-Agent execution metadata & decisions."""
 
 from datetime import datetime, timezone
 
@@ -86,7 +86,7 @@ class FindingVerification(Base):
 
 
 class MultiAgentConfigRow(Base):
-    """Persisted configuration row for Phase 3 multi-agent review settings."""
+    """Persisted configuration row for multi-agent review settings."""
 
     __tablename__ = "multi_agent_configs"
 

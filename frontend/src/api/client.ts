@@ -208,7 +208,7 @@ export const api = {
       method: "POST",
     }),
 
-  /* ==================== Phase 2: Repository Intelligence ==================== */
+  /* ==================== Repository Intelligence ==================== */
 
   listRepositories: () => request<RepositoryListResponse>("/api/repositories"),
 
@@ -289,7 +289,7 @@ export const api = {
     );
   },
 
-  /* ==================== Phase 3: Multi-Agent Review ==================== */
+  /* ==================== Multi-Agent Review ==================== */
 
   getMultiAgentConfig: () => request<MultiAgentConfig>("/api/multi-agent/config"),
 
@@ -321,7 +321,7 @@ export const api = {
 
   getMultiAgentStats: () => request<MultiAgentStatisticsResponse>("/api/multi-agent/statistics"),
 
-  /* ==================== Phase 4: Benchmarking & Research ==================== */
+  /* ==================== Benchmarking & Evaluation ==================== */
 
   benchmarkPresets: () => request<ReviewerConfigSpec[]>("/api/benchmark/presets"),
 
@@ -400,7 +400,7 @@ export const api = {
     return request<LeaderboardResponse>(`/api/benchmark/leaderboard?${p.toString()}`);
   },
 
-  /* ==================== Phase 5: Real-World Validation & Paper ==================== */
+  /* ==================== Real-World Validation & Reports ==================== */
 
   liveReadiness: (provider?: string, model?: string, probe = false) => {
     const p = new URLSearchParams();
@@ -450,7 +450,7 @@ export const api = {
   downloadResearchPackageUrl: (experimentId: string) =>
     buildApiUrl(`/api/benchmark/experiments/${encodeURIComponent(experimentId)}/package`),
 
-  /* ==================== Phase 6: Empirical Validation & BugsInPy ==================== */
+  /* ==================== Empirical Validation & BugsInPy ==================== */
 
   benchmarkEmpiricalPresets: () =>
     request<ReviewerConfigSpec[]>("/api/benchmark/presets/empirical"),

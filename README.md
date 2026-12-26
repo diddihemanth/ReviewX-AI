@@ -13,6 +13,14 @@ Python code review, repository analysis, multi-agent finding verification, and r
 
 ---
 
+## Why I Built This
+
+> *Draft for author review — edit freely to reflect your own voice.*
+
+I built ReviewX AI to explore how Generative AI can improve software development workflows, particularly code review and bug detection. I wanted to go beyond a basic AI wrapper and build a complete system combining static analysis, repository intelligence, AI-assisted review, finding verification, and benchmark evaluation. The project gave me practical experience in full-stack development, LLM integration, evaluation workflows, and deployment.
+
+---
+
 ## Overview
 
 ReviewX AI combines two distinct analysis pipelines:
@@ -22,8 +30,24 @@ ReviewX AI combines two distinct analysis pipelines:
 
 On top of those pipelines, the platform provides:
 - **Repository Intelligence:** AST symbol extraction, import resolution, dependency & call graphs (React Flow), semantic retrieval, and target-function-scoped cross-file context.
-- **Multi-Agent Verification:** Logic, Security, Performance, Test Generation, and a reason-first Verification Agent (`hard_reject`, `soft_downgrade`, `calibrated`) that outputs verified, downgraded (`Needs human review`), or rejected findings with audit telemetry.
+- **Finding Verification & Classification:** Logic, Security, Performance, Test Generation, and a reason-first Verification Agent (`hard_reject`, `soft_downgrade`, `calibrated`) whose JSON schema places `reason` before `decision`. Findings are separated into verified defects, `Needs human review` items, code-quality observations, and rejected candidates with full audit telemetry.
 - **Offline Benchmarking:** Strict ground-truth isolation (`load_reviewer_files()` vs. evaluator-only `load_evaluator_defects()`), 1-to-1 matching (`line_window ±2` and `function_level`), and exported CSV/JSON/Markdown records.
+
+---
+
+## How It Works
+
+### 1. Deterministic Static Analysis
+`backend/app/analyzers/ast_analyzer.py` parses Python source with `ast.parse()` (never executing code) using LEGB scope-aware tracking to detect common runtime, logic, and security patterns. Rules explicitly separate confirmed defects, potential risks, and code-quality observations. Optional Semgrep scanning runs when the Semgrep CLI is installed locally (`static_analyzer.py`).
+
+### 2. Google Gemini Integration
+`backend/app/services/llm_service.py` calls Google Gemini (`gemini-3.5-flash-lite`) with native `responseSchema` JSON enforcement (`REVIEW_RESPONSE_SCHEMA`, `AGENT_REVIEW_RESPONSE_SCHEMA`, `VERIFICATION_RESPONSE_SCHEMA`), bounded retries for recoverable malformed output, and secret redaction before egress (`backend/app/core/security.py`). Failed live calls are surfaced as explicit errors rather than silently replaced with mock or static results.
+
+### 3. Finding Verification Methodology
+In multi-agent mode, specialized reviewer agents (Logic, Security, Performance) propose candidate findings using repository-scoped cross-file context. A Verification Agent (`backend/app/agents/verification_agent.py`) then evaluates each candidate using a reason-first JSON schema (`reason` before `decision`) under one of three policies:
+- **`hard_reject`:** Drops unsupported findings to maximize precision (risks losing recall).
+- **`soft_downgrade`:** Preserves uncertain findings as `Needs human review` instead of hard-dropping them.
+- **`calibrated`:** Balances source grounding, file/line validity, and explicit disproof to classify candidates into verified, `Needs human review`, or rejected—while retaining all candidate audit records.
 
 ---
 
@@ -38,7 +62,7 @@ On top of those pipelines, the platform provides:
 
 ## Architecture
 
-See [docs/PHASE17_SYSTEM_ARCHITECTURE.md](docs/PHASE17_SYSTEM_ARCHITECTURE.md) for the verified architecture diagram and security boundaries.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the verified architecture diagram and security boundaries.
 
 ```text
 React + TypeScript (Vercel)
@@ -59,7 +83,7 @@ FastAPI (Render / Docker)
 
 ## Measured BugsInPy Benchmark Results
 
-All numbers below come directly from persisted SQLite runs against **26 authentic BugsInPy bugs** across `PySnooper`, `cookiecutter`, `httpie`, `sanic`, and `tqdm` (`gemini-3.5-flash-lite`, zero mock fallback). Exported source records live in `docs/phase14_results/`, `docs/phase15_results/`, and `docs/phase16_results/`.
+All numbers below come directly from persisted SQLite runs against **26 authentic BugsInPy bugs** across `PySnooper`, `cookiecutter`, `httpie`, `sanic`, and `tqdm` (`gemini-3.5-flash-lite`, zero mock fallback). Exported source records live in `docs/evaluation/bugs_in_py/`, `docs/evaluation/baseline/`, and `docs/evaluation/verification/`.
 
 `line_window ±2` and `function_level` policies are reported separately. True negatives, specificity, and false-positive rate are omitted because the dataset has no labeled negative-control population.
 
@@ -89,7 +113,7 @@ All numbers below come directly from persisted SQLite runs against **26 authenti
 
 ## Screenshot
 
-![ReviewX AI Settings and Provider Diagnostics](docs/screenshots/phase17/settings_qa.png)
+![ReviewX AI Settings and Provider Diagnostics](docs/screenshots/settings_ui.png)
 
 ---
 
@@ -162,6 +186,15 @@ npm run build --prefix frontend
 
 ---
 
+## Deployment
+
+- **Backend (Render, Docker):** Configured in [render.yaml](render.yaml) and [backend/Dockerfile](backend/Dockerfile) with `healthCheckPath: /api/health`. Set `APP_ENV=production`, `CORS_ORIGINS=https://reviewx-ai.vercel.app`, `ENABLE_PUBLIC_LIVE_LLM=false`, `GEMINI_API_KEY`, and managed PostgreSQL `DATABASE_URL`.
+- **Frontend (Vercel):** Configured in [frontend/vercel.json](frontend/vercel.json) with `Root Directory: frontend`, build command `npm run build`, output directory `dist`, and `VITE_API_BASE_URL=https://reviewx-ai-backend.onrender.com`.
+- **Local PostgreSQL stack:** `docker compose up --build -d` (see [docker-compose.yml](docker-compose.yml)).
+- Full walkthrough: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+---
+
 ## Security & Known Limitations
 
 - Uploaded/submitted code is **never executed** (`ast.parse()` only; generated test scaffolds record `executed=False`).
@@ -178,6 +211,12 @@ AI coding assistants were used during development for drafting, refactoring, tes
 
 ---
 
+## License
+
+Licensed under the [MIT License](LICENSE) — Copyright (c) 2026 Hemanth Diddi.
+
+---
+
 ## Documentation
 
-Browse [docs/README.md](docs/README.md) for the organized index covering architecture, deployment, security, benchmark exports, and preserved historical phase reports.
+Browse [docs/README.md](docs/README.md) for architecture, setup, demo, deployment, security, benchmark methodology, and exported evaluation records.

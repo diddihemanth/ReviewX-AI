@@ -1,4 +1,4 @@
-"""Phase 3 REST API routes for Multi-Agent AI Code Review."""
+"""REST API routes for Multi-Agent AI Code Review."""
 
 from collections import defaultdict
 from typing import Dict, List

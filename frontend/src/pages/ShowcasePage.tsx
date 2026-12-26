@@ -158,7 +158,7 @@ export function ShowcasePage({
               Published Reference Benchmark (26 Authentic BugsInPy Bugs)
             </h3>
             <p className="text-[11px] text-slate-500">
-              Snapshot from saved SQLite reports (docs/phase14_results–phase16_results), not live counters.
+              Snapshot from saved SQLite reports (docs/evaluation/), not live counters.
               Strict line-window (±2) and function-level policies are kept separate.
             </p>
           </div>

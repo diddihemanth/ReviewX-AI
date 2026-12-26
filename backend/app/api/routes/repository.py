@@ -1,4 +1,4 @@
-"""Phase 2 REST API routes for Repository Intelligence & cross-file reviews."""
+"""REST API routes for Repository Intelligence & cross-file reviews."""
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
 from sqlalchemy.orm import Session

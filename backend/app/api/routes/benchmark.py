@@ -1,4 +1,4 @@
-"""Phase 4 REST API routes for AI Reviewer Benchmarking & Research Evaluation."""
+"""REST API routes for AI Reviewer Benchmarking & Evaluation."""
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.responses import PlainTextResponse, Response
@@ -169,7 +169,7 @@ def get_experiments(db: Session = Depends(get_db)) -> list[ExperimentSummary]:
     return list_experiments(db)
 
 
-# Static Phase 5 routes registered BEFORE /experiments/{experiment_id}
+# Static routes registered BEFORE /experiments/{experiment_id}
 @router.get("/experiments/compare")
 def compare_two_experiments(
     left: str = Query(..., min_length=1),

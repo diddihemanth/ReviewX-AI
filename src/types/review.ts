@@ -106,7 +106,7 @@ export interface ReviewReport extends ReviewSummary {
   repository_context?: RepositoryContextReport | null;
 }
 
-/* ==================== Phase 2: Repository Intelligence ==================== */
+/* ==================== Repository Intelligence ==================== */
 
 export interface SymbolInfo {
   symbol_id: string;
@@ -288,7 +288,7 @@ export interface RepositoryContextReport {
   truncation_warning?: string | null;
 }
 
-/* ==================== Phase 3: Multi-Agent Review ==================== */
+/* ==================== Multi-Agent Review ==================== */
 
 export type AgentStatus = "pending" | "running" | "completed" | "failed" | "skipped";
 
@@ -432,7 +432,7 @@ export interface MultiAgentStatisticsResponse {
   total_estimated_tokens: number;
 }
 
-/* ==================== Phase 4: Benchmarking & Research ==================== */
+/* ==================== Benchmarking & Evaluation ==================== */
 
 export interface DatasetInfo {
   dataset_id: string;

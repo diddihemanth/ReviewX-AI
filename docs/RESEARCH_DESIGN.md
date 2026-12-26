@@ -1,4 +1,4 @@
-# ReviewX AI — Phase 5 Research Design & Experimental Methodology
+# ReviewX AI — Research Design & Experimental Methodology
 
 **Working Title:** *An Empirical Evaluation of Repository-Aware Multi-Agent AI Code Review: Defect Detection, False Positive Reduction, and Cost-Performance Tradeoffs*
 
@@ -35,7 +35,7 @@
 | --- | --- | --- | --- |
 | **ReviewX Sample (21 defects)** | Python | Internal synthetic (`internal-synthetic`) | Development / pipeline smoke validation ONLY — **not** generalizable real-world evidence |
 | **BugsInPy** | Python | Public GitHub bug-fix benchmark (verify upstream repo licenses before use) | High suitability for Python real-world bug-fix evaluation (buggy revision as input, fix commit for evaluator-only analysis) |
-| **Defects4J** | Java | Public Java bug benchmark (MIT/per-project licenses) | Out of scope until Phase 2 Java AST parser is added |
+| **Defects4J** | Java | Public Java bug benchmark (MIT/per-project licenses) | Out of scope until a Java AST parser is added |
 | **Juliet Test Suite** | C/C++/Java/C# | NIST public domain synthetic security suite | Synthetic security patterns; requires target language adapter |
 | **CodeQL Examples** | Multi-lang | GitHub open security query examples (verify per-repo license) | Useful for targeted security rule evaluation |
 

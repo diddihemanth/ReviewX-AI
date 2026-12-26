@@ -44,8 +44,8 @@ def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(
         title=f"{settings.app_name} API",
-        description="AI-powered Python code review platform with Repository Intelligence, Multi-Agent Review, and Research Benchmarking.",
-        version="4.0.0",
+        description="Python code review platform with static analysis, Gemini structured review, repository intelligence, multi-agent verification, and reproducible benchmarking.",
+        version="1.0.0",
         lifespan=lifespan,
     )
 

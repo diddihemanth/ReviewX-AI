@@ -1,4 +1,4 @@
-"""SQLAlchemy ORM models for Phase 2 Repository Intelligence."""
+"""SQLAlchemy ORM models for Repository Intelligence."""
 
 from datetime import datetime, timezone
 

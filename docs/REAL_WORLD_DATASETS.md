@@ -1,14 +1,14 @@
 # Real-World Dataset Acquisition & Ground-Truth Protocol
 
-This document records the dataset evaluation, licensing review, and acquisition workflow for **ReviewX AI — Phase 6 Empirical Validation**.
+This document records the dataset evaluation, licensing review, and acquisition workflow for **ReviewX AI empirical evaluation**.
 
-> **Current Status:** No external real-world bug dataset has been downloaded or imported into this workspace yet, and no live LLM API key is configured in `.env`. All current benchmark results in `backend/reviewx.db` come from the built-in synthetic 21-defect dataset (`ds-sample-v1`) and must not be reported as real-world empirical performance.
+> **Current Status:** A validated subset of **26 authentic BugsInPy bugs** across 5 Python repositories (`PySnooper`, `cookiecutter`, `httpie`, `sanic`, and `tqdm`) is evaluated and exported under `docs/evaluation/bugs_in_py/`, `docs/evaluation/baseline/`, and `docs/evaluation/verification/`. The built-in synthetic 21-defect sample project (`ds-sample-v1`) is kept strictly separate for deterministic smoke testing and must not be reported as real-world empirical performance.
 
 ## 1. Candidate Real-World Dataset Comparison
 
 | Dataset | Language | Size / Scope | Ground-Truth Structure | Framework License | Suitability for ReviewX AI |
 | --- | --- | --- | --- | --- | --- |
-| **BugsInPy** (`soarsmu/BugsInPy`) | **Python** | 493 bugs across 17 real-world open-source Python projects | `project.info`, `bugs/<id>/bug.info` (`buggy_commit_id`, `fixed_commit_id`, `test_file`, `python_version`), `bug_patch.txt` (unified diff excluding test-only changes) | MIT (framework); target projects retain upstream OSS licenses | **Primary Phase 6 target.** Matches ReviewX AI's deep Python AST & repository-intelligence stack. |
+| **BugsInPy** (`soarsmu/BugsInPy`) | **Python** | 493 bugs across 17 real-world open-source Python projects | `project.info`, `bugs/<id>/bug.info` (`buggy_commit_id`, `fixed_commit_id`, `test_file`, `python_version`), `bug_patch.txt` (unified diff excluding test-only changes) | MIT (framework); target projects retain upstream OSS licenses | **Primary empirical target.** Matches ReviewX AI's deep Python AST & repository-intelligence stack. |
 | **Defects4J** | Java | Large real-world Java bug suite | Buggy/fixed commits + triggering tests | MIT | Future multi-language phase (ReviewX AST/repo intelligence is Python-only today). |
 | **Juliet Test Suite** | C/C++/Java | Synthetic CWE test cases | Known CWE labels | Public domain (NIST) | Synthetic security patterns only; weaker for real-world cross-file logic validation. |
 | **CodeQL Examples** | Multi-language | Curated vulnerability snippets | Query match labels | Upstream repo licenses | Useful supplementary security checks; small snippet scope rather than full bug-fix repos. |

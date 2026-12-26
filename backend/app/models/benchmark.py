@@ -1,4 +1,4 @@
-"""SQLAlchemy ORM models for Phase 4 Benchmarking & Research Evaluation."""
+"""SQLAlchemy ORM models for Benchmarking & Evaluation."""
 
 from datetime import datetime, timezone
 
@@ -202,7 +202,7 @@ class ReviewerScorecard(Base):
 
 
 class BenchmarkRejectedOutput(Base):
-    """Preserves rejected/invalid model outputs and exact rejection reasons for Phase 6 error analysis."""
+    """Preserves rejected/invalid model outputs and exact rejection reasons for error analysis."""""
 
     __tablename__ = "benchmark_rejected_outputs"
 

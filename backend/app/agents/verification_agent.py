@@ -174,7 +174,7 @@ def _apply_verification_mode(
     candidate: CandidateAgentFinding,
     mode: str,
 ) -> tuple[VerificationDecisionType, str]:
-    """Apply Phase 16 verification policy (hard_reject | soft_downgrade | calibrated).
+    """Apply verification policy (hard_reject | soft_downgrade | calibrated).
 
     Never allows unverified findings to become Verified; keeps hallucinated/invalid/complexity/
     style-only findings strictly Rejected by deterministic rules before this stage.

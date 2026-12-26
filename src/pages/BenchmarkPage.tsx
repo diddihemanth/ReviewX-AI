@@ -206,7 +206,7 @@ export function BenchmarkPage({ onNotify }: BenchmarkPageProps) {
   const [leaderboard, setLeaderboard] = useState<LeaderboardResponse | null>(null);
 
   // Builder state
-  const [expName, setExpName] = useState("Phase 4 Ablation: A–E Comparison");
+  const [expName, setExpName] = useState("Reviewer Ablation: A–E Comparison");
   const [researchQ, setResearchQ] = useState(
     "Does repository-aware multi-agent review with verification improve F1 and cross-file recall over single-file baselines?"
   );
@@ -667,7 +667,7 @@ export function BenchmarkPage({ onNotify }: BenchmarkPageProps) {
         </div>
       )}
 
-      {/* Tab: Datasets & Prompts (Phase 5) */}
+      {/* Tab: Datasets & Prompts */}
       {tab === "datasets" && (
         <div className="space-y-5">
           <div className="panel overflow-hidden">

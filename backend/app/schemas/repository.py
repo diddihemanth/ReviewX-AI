@@ -1,4 +1,4 @@
-"""Pydantic schemas for Phase 2 Repository Intelligence endpoints and internal contracts."""
+"""Pydantic schemas for Repository Intelligence endpoints and internal contracts."""
 
 from datetime import datetime
 from typing import Any, Dict, List, Optional
@@ -186,7 +186,7 @@ class RepositoryContextReport(BaseModel):
     items: List[ContextSelectionItem]
     excluded_items: List[ContextSelectionItem] = Field(default_factory=list)
     truncated: bool = False
-    # Phase 15 function-scoped context completeness metadata (backward compatible defaults)
+    # Function-scoped context completeness metadata (backward compatible defaults)
     target_function: Optional[str] = None
     target_file: Optional[str] = None
     included_imports: List[str] = Field(default_factory=list)

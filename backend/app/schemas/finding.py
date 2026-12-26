@@ -66,12 +66,12 @@ class Finding(BaseModel):
     source: FindingSource = Field(default=FindingSource.AST)
     sources: List[str] = Field(default_factory=list)
     rule_id: Optional[str] = None
-    # Phase 2 optional cross-file intelligence metadata (backward compatible with Phase 1)
+    # Optional cross-file intelligence metadata (backward compatible)
     is_cross_file: bool = Field(default=False)
     related_files: List[str] = Field(default_factory=list)
     related_symbols: List[str] = Field(default_factory=list)
     evidence: List[str] = Field(default_factory=list)
-    # Phase 8 strict separation: confirmed_defect | potential_risk | code_quality_observation
+    # Strict separation: confirmed_defect | potential_risk | code_quality_observation
     defect_classification: str = Field(default="potential_risk")
 
     @field_validator("line_end")
