@@ -1,10 +1,11 @@
-# ReviewX AI — System Architecture (Phase 17)
+# ReviewX AI — System Architecture (Verified Phase 20)
 
 ```mermaid
 flowchart TD
-    User["Developer / Recruiter"] --> FE["React 18 + TypeScript + Vite Frontend<br/>Showcase · Dashboard · New Review · Repo Intel · Multi-Agent · Benchmarking · Results · History · Settings"]
-    FE --> API["FastAPI Backend + Security Headers Middleware<br/>/api/reviews · /api/repositories · /api/multi-agent · /api/benchmark · /api/health · /api/ready"]
-    API --> Guard["Ingestion & Security Layer<br/>Path/Symlink/ZIP-Bomb Guards · Secret Redaction · Prompt-Injection Framing"]
+    User["Developer / Recruiter"] --> FE["React 18 + TypeScript + Vite Frontend<br/>frontend/src/api/client.ts (normalizeApiBase + HTML/CORS error diagnostics)"]
+    FE --> MW["FastAPI Middleware Stack<br/>CORS (normalized exact origins) · Per-IP Rate Limit · Security Headers"]
+    MW --> API["FastAPI Routes (single /api prefix, 64 OpenAPI paths)<br/>/api/reviews · /api/repositories · /api/multi-agent · /api/benchmark · /api/dashboard/stats · /api/settings/* · /api/health · /api/ready"]
+    API --> Guard["Access & Ingestion Guards<br/>require_live_llm_access (ENABLE_PUBLIC_LIVE_LLM / X-ReviewX-Key) · ZIP/Path/Symlink/Bomb Guards · Secret Redaction"]
     Guard --> Orch["Review Orchestrator"]
     Orch --> AST["Static Analyzer<br/>LEGB Python AST (%-format & closure fixes) · Optional Semgrep"]
     Orch --> RI["Repository Context Builder<br/>Symbols · Imports · Call/Dep Graphs · Target-Function Scope"]
@@ -26,7 +27,9 @@ flowchart TD
 ```
 
 ## Key Data & Security Boundaries
-1. **API & Ingestion (`backend/app/utils/file_handler.py`):** Validates `.py` / `.zip` strictly in memory; never executes uploaded code.
-2. **LLM Boundary (`backend/app/services/llm_service.py`):** Redacts secrets before egress, wraps source as untrusted data, validates every response against Pydantic schemas (`REVIEW_RESPONSE_SCHEMA`, `AGENT_REVIEW_RESPONSE_SCHEMA`, reason-first `VERIFICATION_RESPONSE_SCHEMA`).
-3. **Database Layer (`backend/app/database/connection.py`):** Normalizes `postgres://` / `postgresql://` → `postgresql+psycopg://`, uses `pool_pre_ping=True`, and runs safe additive migrations without deleting historical data.
-4. **Benchmark Isolation (`backend/app/benchmarking/`):** Reviewers only access `load_reviewer_files()`. Ground truth is read exclusively offline by `load_evaluator_defects()` after review execution completes.
+1. **Frontend API Client (`frontend/src/api/client.ts`):** Strips trailing slashes and any accidental trailing `/api` from `VITE_API_BASE_URL`, checks `Content-Type` so HTML error pages / SPA fallbacks never trigger confusing JSON parse errors, and reports clear non-secret CORS/network diagnostics.
+2. **Middleware & Rate Limiting (`backend/app/main.py`, `backend/app/core/rate_limit.py`):** Exact normalized `CORS_ORIGINS` (wildcard rejected when `APP_ENV=production`), sliding-window per-IP rate limiting (exempts `/`, `/api/health`, `/api/ready`), security headers, and `require_live_llm_access()` protecting live Gemini quota when `ENABLE_PUBLIC_LIVE_LLM=false`.
+3. **API & Ingestion (`backend/app/utils/file_handler.py`):** Validates `.py` / `.zip` strictly in memory; never executes uploaded code.
+4. **LLM Boundary (`backend/app/services/llm_service.py`):** Redacts secrets before egress, wraps source as untrusted data, validates every response against Pydantic schemas (`REVIEW_RESPONSE_SCHEMA`, `AGENT_REVIEW_RESPONSE_SCHEMA`, reason-first `VERIFICATION_RESPONSE_SCHEMA`).
+5. **Database Layer (`backend/app/database/connection.py`):** Normalizes `postgres://` / `postgresql://` → `postgresql+psycopg://`, uses `pool_pre_ping=True`, and runs safe additive migrations without deleting historical data.
+6. **Benchmark Isolation (`backend/app/benchmarking/`):** Reviewers only access `load_reviewer_files()`. Ground truth is read exclusively offline by `load_evaluator_defects()` after review execution completes.

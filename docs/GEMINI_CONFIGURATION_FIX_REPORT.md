@@ -16,14 +16,14 @@
 ---
 
 ## 2. Files Changed
-- [config.py](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/app/core/config.py) — CWD-independent `load_environment_files()` supporting both root `.env` and `backend/.env` without overwriting existing non-empty keys with empty values; `GOOGLE_API_KEY` fallback alias; `detected_env_files()`; `reload_settings()`.
-- [llm_service.py](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/app/services/llm_service.py) — `classify_provider_error()` with secret scrubbing; fail-fast on non-retryable `401`/`403`/`404`; clearer partial-review warnings when AI fails.
-- [live_validator.py](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/app/benchmarking/live_validator.py) — Added `configured`, `static_only_mode`, `env_files_detected`, `last_error_category`, and exact actionable failure messages.
-- [dashboard.py](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/app/api/routes/dashboard.py) — Added `GET /api/settings/provider-diagnostics` (`?provider=&model=&probe=false|true`).
-- [client.ts](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/frontend/src/api/client.ts) — Added `api.providerDiagnostics()`.
-- [SettingsPage.tsx](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/frontend/src/pages/SettingsPage.tsx) — Added **Operating Mode Banner** (`AI-Enabled` vs `Static-Only`), **Test Connection** button, `env_files_detected` / `last_error_category` readout, and clear `.env` setup instructions.
-- [ReviewResultsPage.tsx](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/frontend/src/pages/ReviewResultsPage.tsx) — Explicit execution-mode badge (`AI + Static` vs `Partial (AI failed — Static Only)` vs `Static AST Only`).
-- [test_gemini_config.py](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/tests/test_gemini_config.py) — Deterministic unit & API tests for missing/present keys, `GOOGLE_API_KEY` alias, root + `backend/.env` loading from any `cwd`, non-overwrite rule, `401`/`429`/timeout error classification, mocked Gemini `generate_json_with_metadata`, no-retry on `401`, diagnostics endpoint, zero secret leakage, and static-only review behavior.
+- [config.py](../backend/app/core/config.py) — CWD-independent `load_environment_files()` supporting both root `.env` and `backend/.env` without overwriting existing non-empty keys with empty values; `GOOGLE_API_KEY` fallback alias; `detected_env_files()`; `reload_settings()`.
+- [llm_service.py](../backend/app/services/llm_service.py) — `classify_provider_error()` with secret scrubbing; fail-fast on non-retryable `401`/`403`/`404`; clearer partial-review warnings when AI fails.
+- [live_validator.py](../backend/app/benchmarking/live_validator.py) — Added `configured`, `static_only_mode`, `env_files_detected`, `last_error_category`, and exact actionable failure messages.
+- [dashboard.py](../backend/app/api/routes/dashboard.py) — Added `GET /api/settings/provider-diagnostics` (`?provider=&model=&probe=false|true`).
+- [client.ts](../frontend/src/api/client.ts) — Added `api.providerDiagnostics()`.
+- [SettingsPage.tsx](../frontend/src/pages/SettingsPage.tsx) — Added **Operating Mode Banner** (`AI-Enabled` vs `Static-Only`), **Test Connection** button, `env_files_detected` / `last_error_category` readout, and clear `.env` setup instructions.
+- [ReviewResultsPage.tsx](../frontend/src/pages/ReviewResultsPage.tsx) — Explicit execution-mode badge (`AI + Static` vs `Partial (AI failed — Static Only)` vs `Static AST Only`).
+- [test_gemini_config.py](../backend/tests/test_gemini_config.py) — Deterministic unit & API tests for missing/present keys, `GOOGLE_API_KEY` alias, root + `backend/.env` loading from any `cwd`, non-overwrite rule, `401`/`429`/timeout error classification, mocked Gemini `generate_json_with_metadata`, no-retry on `401`, diagnostics endpoint, zero secret leakage, and static-only review behavior.
 
 ---
 

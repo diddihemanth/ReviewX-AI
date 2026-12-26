@@ -15,13 +15,13 @@
 ---
 
 ## 2. Changes Made
-- [llm_service.py](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/app/services/llm_service.py):
+- [llm_service.py](../backend/app/services/llm_service.py):
   - Added `_normalize_gemini_model()` to strip accidental leading `models/` prefixes.
   - Added `list_gemini_models()` safely querying `GET /v1beta/models` for `generateContent`-capable models without exposing API keys.
   - Added `_extract_provider_error_detail()` (with secret redaction) and enhanced `classify_provider_error()` to distinguish `invalid_credentials` (`401`/`403`), `model_not_found` (`404` + Google's exact message), `unsupported_api_method` (`405`), `quota_exceeded` (`429` quota/billing, non-retryable), `rate_limited` (`429` transient, retryable), `timeout`, `network_error`, and `invalid_response`.
-- [dashboard.py](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/app/api/routes/dashboard.py):
+- [dashboard.py](../backend/app/api/routes/dashboard.py):
   - Added `GET /api/settings/gemini-models` returning `available_models`, `configured_model`, and `configured_model_listed` with zero credential exposure.
-- [test_gemini_config.py](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/tests/test_gemini_config.py):
+- [test_gemini_config.py](../backend/tests/test_gemini_config.py):
   - Added deterministic tests covering `models/` prefix normalization, HTTP `404` deprecation message preservation, HTTP `405` `unsupported_api_method`, HTTP `429` `quota_exceeded`, `list_gemini_models()`, and `GET /api/settings/gemini-models`.
 
 ---
@@ -41,7 +41,7 @@ Tested in-memory with `gemini-3.5-flash-lite` (leaving your `.env` untouched):
 ---
 
 ## 4. Required User Action (1 Line in `.env`)
-Update this line in your local `c:\Users\diddi\OneDrive\Desktop\ReviewX-AI\.env`, save, and restart the backend:
+Update this line in your local `.\.env`, save, and restart the backend:
 ```env
 LLM_MODEL=gemini-3.5-flash-lite
 ```

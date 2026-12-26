@@ -155,10 +155,11 @@ export function ShowcasePage({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-3">
           <div>
             <h3 className="text-sm font-semibold text-slate-100">
-              Measured Real-World Results (26 Authentic BugsInPy Bugs)
+              Published Reference Benchmark (26 Authentic BugsInPy Bugs)
             </h3>
             <p className="text-[11px] text-slate-500">
-              Strict line-window (±2) and function-level results are kept strictly separate.
+              Snapshot from saved SQLite reports (docs/phase14_results–phase16_results), not live counters.
+              Strict line-window (±2) and function-level policies are kept separate.
             </p>
           </div>
           <span className="rounded border border-border bg-canvas px-2 py-0.5 font-mono text-[10px] text-slate-400">
@@ -213,12 +214,12 @@ export function ShowcasePage({
           </p>
         </div>
         <div className="panel p-4 text-xs">
-          <h4 className="font-semibold text-slate-100">Honest Limitations</h4>
+          <h4 className="font-semibold text-slate-100">Honest Limitations &amp; AI Disclaimer</h4>
           <ul className="mt-2 list-disc space-y-1 pl-4 text-slate-400">
-            <li>Deep AST &amp; repository intelligence currently support Python only.</li>
-            <li>No guaranteed bug detection; single-workspace tool without multi-tenant auth.</li>
-            <li>No public hosted instance deployed yet (Render + Vercel + Postgres configs ready).</li>
-            <li>Gemini daily free-tier API quota limits repeated multi-agent benchmark runs.</li>
+            <li>AI and static findings may contain false positives or miss real defects; verification improves confidence but does not guarantee correctness.</li>
+            <li>Suggested fixes are recommendations only—human review and testing are required before applying changes.</li>
+            <li>Deep AST &amp; repository intelligence currently support Python only; single-workspace tool without multi-tenant auth.</li>
+            <li>Gemini daily free-tier API quota limits repeated multi-agent benchmark runs (`p16_r2` partial 6/26; `p16_r3` pending).</li>
           </ul>
         </div>
       </div>

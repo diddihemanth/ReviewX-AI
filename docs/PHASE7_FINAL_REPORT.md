@@ -6,30 +6,30 @@
 ---
 
 ## 1. Engineering Audit & Changes Made
-- Audited the entire Phase 1–6 acquisition, isolation, matching, runner, orchestrator, stats, error, and reporting stack ([docs/PHASE7_EXPERIMENT_PLAN.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE7_EXPERIMENT_PLAN.md)).
+- Audited the entire Phase 1–6 acquisition, isolation, matching, runner, orchestrator, stats, error, and reporting stack ([docs/PHASE7_EXPERIMENT_PLAN.md](./PHASE7_EXPERIMENT_PLAN.md)).
 - Fixed **2 genuine live-experiment blockers** discovered during the audit (minimal, backward-compatible):
-  1. [intelligence_service.py](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/app/repository_intelligence/intelligence_service.py) — added `raise_on_llm_error=False` and switched to `generate_json_with_metadata()`; [experiment_runner.py](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/app/benchmarking/experiment_runner.py) now passes the configured live provider override and `raise_on_llm_error=(nature == "live")` for Config D (preventing silent static-only fallback).
-  2. [experiment_runner.py](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/app/benchmarking/experiment_runner.py) — Case 3 (`emp-B` Single LLM Only, `emp-C` Static + Single LLM) now records an `AgentExecutionRecord` capturing `ai_only_duration_ms`, `prompt_tokens`, `completion_tokens`, `total_tokens`, and `usage_is_actual`.
-- Added regression test `test_phase7_live_single_llm_records_tokens_and_repo_intel_raises_on_error` in [test_phase6_empirical.py](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/tests/test_phase6_empirical.py).
-- Updated [.gitignore](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/.gitignore) to ignore `datasets/external/` and `datasets/bugsinpy/`.
+  1. [intelligence_service.py](../backend/app/repository_intelligence/intelligence_service.py) — added `raise_on_llm_error=False` and switched to `generate_json_with_metadata()`; [experiment_runner.py](../backend/app/benchmarking/experiment_runner.py) now passes the configured live provider override and `raise_on_llm_error=(nature == "live")` for Config D (preventing silent static-only fallback).
+  2. [experiment_runner.py](../backend/app/benchmarking/experiment_runner.py) — Case 3 (`emp-B` Single LLM Only, `emp-C` Static + Single LLM) now records an `AgentExecutionRecord` capturing `ai_only_duration_ms`, `prompt_tokens`, `completion_tokens`, `total_tokens`, and `usage_is_actual`.
+- Added regression test `test_phase7_live_single_llm_records_tokens_and_repo_intel_raises_on_error` in [test_phase6_empirical.py](../backend/tests/test_phase6_empirical.py).
+- Updated [.gitignore](../.gitignore) to ignore `datasets/external/` and `datasets/bugsinpy/`.
 - **Database schema changes:** None (reused Phase 6 additive schema). **API/Frontend changes:** None needed (reused Phase 6 UI and endpoints).
 
 ## 2. Authentic Real-World Dataset
 - **Source:** Official `soarsmu/BugsInPy` metadata + upstream GitHub raw files at exact `buggy_commit_id`/`fixed_commit_id` hashes (5 repos: `PySnooper`, `cookiecutter`, `httpie`, `sanic`, `tqdm`).
 - **License:** Verified per-repo upstream licenses (MIT / BSD-style); noted `soarsmu/BugsInPy` root has no `LICENSE` file.
 - **Counts:** `26 / 26` bugs imported (`57` production patch hunks; `34` ambiguous hunks excluded from strict scoring; `19` bugs with ≥1 clean removed-line anchor; `4` cross-file bugs). Zero code executed.
-- **Isolation:** Zero structural/metadata leaks (`diff --git`, `@@ -`, `fixed_commit_id`, GT IDs/titles). All 7 raw-substring script alerts verified as false positives from re-indented/cross-file buggy lines ([docs/PHASE7_DATASET_VALIDATION_REPORT.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE7_DATASET_VALIDATION_REPORT.md)).
+- **Isolation:** Zero structural/metadata leaks (`diff --git`, `@@ -`, `fixed_commit_id`, GT IDs/titles). All 7 raw-substring script alerts verified as false positives from re-indented/cross-file buggy lines ([docs/PHASE7_DATASET_VALIDATION_REPORT.md](./PHASE7_DATASET_VALIDATION_REPORT.md)).
 
 ## 3. Live Model Status
 - **Provider Checked:** `gemini / gemini-2.5-flash` (plus `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, and local Ollama port `11434`).
 - **Readiness:** `missing_credentials` (no `.env` file present; all keys unset; local port `11434` closed).
-- **Genuine live runs executed:** **`0`** (mock fallback strictly disabled — [docs/PHASE7_LIVE_PROVIDER_VALIDATION.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE7_LIVE_PROVIDER_VALIDATION.md)).
+- **Genuine live runs executed:** **`0`** (mock fallback strictly disabled — [docs/PHASE7_LIVE_PROVIDER_VALIDATION.md](./PHASE7_LIVE_PROVIDER_VALIDATION.md)).
 
 ## 4. Measured Real-World Results (Config A Deterministic Only, `n = 26`)
 - **`line_window (±2)`:** `TP=4, FP=195, FN=48, Precision=0.0201, Recall=0.0769, F1=0.0319`, total latency `2,733 ms` (avg `105.1 ms/bug`), cost `$0.00`.
 - **`function_level`:** `TP=21, FP=170, FN=36, Precision=0.1099, Recall=0.3684, F1=0.1693` (inflated by complexity/undefined-var warnings overlapping large functions).
 - **Configs B–F:** **Blocked** on missing API credentials.
-- Full analyses: [docs/PHASE7_ERROR_ANALYSIS_REPORT.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE7_ERROR_ANALYSIS_REPORT.md), [docs/PHASE7_STATISTICAL_ANALYSIS.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE7_STATISTICAL_ANALYSIS.md), [docs/PHASE7_RESEARCH_RESULTS.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE7_RESEARCH_RESULTS.md).
+- Full analyses: [docs/PHASE7_ERROR_ANALYSIS_REPORT.md](./PHASE7_ERROR_ANALYSIS_REPORT.md), [docs/PHASE7_STATISTICAL_ANALYSIS.md](./PHASE7_STATISTICAL_ANALYSIS.md), [docs/PHASE7_RESEARCH_RESULTS.md](./PHASE7_RESEARCH_RESULTS.md).
 
 ## 5. Verification Results
 - **Backend regression suite** (`python -m pytest backend/tests -v --tb=short`): **`63 / 63` passed** (`29.34s`).

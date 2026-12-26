@@ -9,16 +9,16 @@
 
 | Deliverable / Gate | Status | Details |
 | --- | --- | --- |
-| Release Audit ([PHASE18_RELEASE_AUDIT.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE18_RELEASE_AUDIT.md)) | **PASS** | `0` secrets, `20/20` README links valid, `1` gated SQLite line |
+| Release Audit ([PHASE18_RELEASE_AUDIT.md](./PHASE18_RELEASE_AUDIT.md)) | **PASS** | `0` secrets, `20/20` README links valid, `1` gated SQLite line |
 | Public Rate Limiting & Live-LLM Guard | **PASS** | `rate_limit.py`, `ENABLE_PUBLIC_LIVE_LLM=false` default in prod, `X-ReviewX-Key`, HTTP `403`/`429` verified |
-| GitHub Release Preparation ([PHASE18_GITHUB_RELEASE_CHECKLIST.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE18_GITHUB_RELEASE_CHECKLIST.md)) | **PASS** *(prep)* / **BLOCKED** *(publish)* | Clean repo & `.gitignore` ready; requires user license choice & push approval |
+| GitHub Release Preparation ([PHASE18_GITHUB_RELEASE_CHECKLIST.md](./PHASE18_GITHUB_RELEASE_CHECKLIST.md)) | **PASS** *(prep)* / **BLOCKED** *(publish)* | Clean repo & `.gitignore` ready; requires user license choice & push approval |
 | License File (`LICENSE`) | **BLOCKED** | User must choose (MIT / Apache 2.0 / All Rights Reserved) |
-| Render Backend Deployment ([PHASE18_RENDER_DEPLOYMENT_REPORT.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE18_RENDER_DEPLOYMENT_REPORT.md)) | **BLOCKED** | Config ready (`render.yaml`, `Dockerfile`, `.dockerignore`); requires user Render account |
-| PostgreSQL Validation ([PHASE18_POSTGRESQL_VALIDATION.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE18_POSTGRESQL_VALIDATION.md)) | **PASS** *(static)* / **NOT TESTED** *(live)* | `normalize_database_url()` + `psycopg[binary]` ready; no local Postgres server in sandbox |
-| Vercel Frontend Deployment ([PHASE18_VERCEL_DEPLOYMENT_REPORT.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE18_VERCEL_DEPLOYMENT_REPORT.md)) | **BLOCKED** | Config ready (`frontend/vercel.json`, `frontend/.env.example`); requires user Vercel account |
-| Public Security Review ([PHASE18_PUBLIC_SECURITY_REVIEW.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE18_PUBLIC_SECURITY_REVIEW.md)) | **PASS** | Rate limit + quota guard + headers + secret redaction + zero code execution |
-| Deterministic Demo Validation ([PHASE18_PUBLIC_DEMO_VALIDATION.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE18_PUBLIC_DEMO_VALIDATION.md)) | **PASS** *(local)* | `rev-6cedaa409ebc` (`15` AST findings, `39 ms`, labeled `Static AST Only`) |
-| Live Gemini Fresh Probe ([PHASE18_LIVE_GEMINI_VALIDATION.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE18_LIVE_GEMINI_VALIDATION.md)) | **BLOCKED** | Upstream `HTTP 429 quota_exceeded` (prior Phase 14–16 live runs intact in SQLite) |
+| Render Backend Deployment ([PHASE18_RENDER_DEPLOYMENT_REPORT.md](./PHASE18_RENDER_DEPLOYMENT_REPORT.md)) | **BLOCKED** | Config ready (`render.yaml`, `Dockerfile`, `.dockerignore`); requires user Render account |
+| PostgreSQL Validation ([PHASE18_POSTGRESQL_VALIDATION.md](./PHASE18_POSTGRESQL_VALIDATION.md)) | **PASS** *(static)* / **NOT TESTED** *(live)* | `normalize_database_url()` + `psycopg[binary]` ready; no local Postgres server in sandbox |
+| Vercel Frontend Deployment ([PHASE18_VERCEL_DEPLOYMENT_REPORT.md](./PHASE18_VERCEL_DEPLOYMENT_REPORT.md)) | **BLOCKED** | Config ready (`frontend/vercel.json`, `frontend/.env.example`); requires user Vercel account |
+| Public Security Review ([PHASE18_PUBLIC_SECURITY_REVIEW.md](./PHASE18_PUBLIC_SECURITY_REVIEW.md)) | **PASS** | Rate limit + quota guard + headers + secret redaction + zero code execution |
+| Deterministic Demo Validation ([PHASE18_PUBLIC_DEMO_VALIDATION.md](./PHASE18_PUBLIC_DEMO_VALIDATION.md)) | **PASS** *(local)* | `rev-6cedaa409ebc` (`15` AST findings, `39 ms`, labeled `Static AST Only`) |
+| Live Gemini Fresh Probe ([PHASE18_LIVE_GEMINI_VALIDATION.md](./PHASE18_LIVE_GEMINI_VALIDATION.md)) | **BLOCKED** | Upstream `HTTP 429 quota_exceeded` (prior Phase 14–16 live runs intact in SQLite) |
 | Local End-to-End Smoke Tests | **PASS** | `/api/health`, `/api/ready`, headers, 9/9 browser pages (`0` console errors, `0` HTTP >= 400) |
 | Cloud End-to-End Smoke Tests | **NOT TESTED** | Pending Render/Vercel live URLs |
 | Live Deployed Screenshots (`docs/screenshots/phase18/`) | **NOT TESTED** | Pending live hosted URLs (local QA screenshot saved under `docs/screenshots/phase17/settings_qa.png`) |

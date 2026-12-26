@@ -1,9 +1,9 @@
 # Phase 19 — Cleanup Baseline
 
 **Date:** 2026-12-25  
-**Project Root:** `C:\Users\diddi\OneDrive\Desktop\ReviewX-AI`  
+**Project Root:** `.` (repository root)  
 **Git Initialized:** `False` (no `.git/` directory present yet)  
-**External Backup Created:** `C:\Users\diddi\.gemini\antigravity\brain\124d2b94-58bb-4c8f-9c84-403806d93bdf\scratch\phase19_backup\`
+**External Backup Created:** local out-of-repo snapshot (not committed)
 - Database backup: `reviewx.db.bak` (`61.28 MB`)
 - Source backup: `backend/app`, `backend/tests`, `backend/benchmarks`, `frontend/src`
 

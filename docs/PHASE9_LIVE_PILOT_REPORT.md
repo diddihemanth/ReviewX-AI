@@ -16,7 +16,7 @@
 | `local` | `llama3.1` | — | `False` (`:11434` closed) | `unreachable` |
 
 ## 2. Selected 5-Bug Pilot Subset (Ready in `backend/reviewx.db`)
-Implemented in [run_phase9_live.py](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/benchmarks/run_phase9_live.py):
+Implemented in [run_phase9_live.py](../backend/benchmarks/run_phase9_live.py):
 1. `BugsInPy PySnooper #1` — Cross-file (`pycompat.py`, `tracer.py`)
 2. `BugsInPy PySnooper #3` — Single-file clean anchor (true undefined variable `output_path`)
 3. `BugsInPy cookiecutter #1` — Single-file clean anchor (`generate.py`)

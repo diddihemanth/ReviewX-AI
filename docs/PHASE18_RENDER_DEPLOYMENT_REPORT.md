@@ -3,8 +3,8 @@
 **Status:** **BLOCKED** (Requires user GitHub push and Render account; no hosted backend deployed from this sandbox.)
 
 ## Configuration Ready
-- Blueprint: [render.yaml](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/render.yaml)
-- Dockerfile: [backend/Dockerfile](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/Dockerfile) (non-root `appuser`, `HEALTHCHECK` on `/api/health`)
+- Blueprint: [render.yaml](../render.yaml)
+- Dockerfile: [backend/Dockerfile](../backend/Dockerfile) (non-root `appuser`, `HEALTHCHECK` on `/api/health`)
 - `.dockerignore`: excludes `.env`, `*.db`, `node_modules/`, caches
 - Safe defaults in `render.yaml`:
   - `APP_ENV=production`

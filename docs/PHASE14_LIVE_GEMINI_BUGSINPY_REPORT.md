@@ -26,7 +26,7 @@ This report documents ReviewX AI's **first full genuine live LLM evaluation** on
 - **Source:** BugsInPy authentic buggy source snapshots already imported in `backend/reviewx.db` (`26` datasets, `617,552` total source characters, `57` patch-derived defect hunks, `23` clean strict removed-line anchors, `34` ambiguous hunks flagged `exclude_from_strict`, `4` cross-file bugs: `PySnooper #1`, `cookiecutter #4`, `httpie #2`, `tqdm #2`).
 - **Strict Ground-Truth Isolation:** Reviewers received only `load_reviewer_files(ds.source_root, settings)` (buggy source snapshots). Patch descriptions, fixed code, and ground-truth labels were accessed strictly offline by `load_evaluator_defects()` after reviewer execution finished.
 - **No Code Execution:** Uploaded/imported repository source code was never executed.
-- **Per-Bug SHA-256 Checksums:** All 26 full 64-character dataset checksums are recorded in [phase14_bugsinpy_full26_combined.json](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase14_results/phase14_bugsinpy_full26_combined.json) under `dataset_checksums`.
+- **Per-Bug SHA-256 Checksums:** All 26 full 64-character dataset checksums are recorded in [phase14_bugsinpy_full26_combined.json](./phase14_results/phase14_bugsinpy_full26_combined.json) under `dataset_checksums`.
 
 ---
 
@@ -141,15 +141,15 @@ This report documents ReviewX AI's **first full genuine live LLM evaluation** on
 ---
 
 ## 7. Pilot5 Reference Run
-Initial 5-bug pilot (`pilot5`, `25/25` completed, `0` failures, `270,039` tokens) is saved separately in [phase14_bugsinpy_pilot5.json](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase14_results/phase14_bugsinpy_pilot5.json) and [phase14_bugsinpy_pilot5.csv](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase14_results/phase14_bugsinpy_pilot5.csv).
+Initial 5-bug pilot (`pilot5`, `25/25` completed, `0` failures, `270,039` tokens) is saved separately in [phase14_bugsinpy_pilot5.json](./phase14_results/phase14_bugsinpy_pilot5.json) and [phase14_bugsinpy_pilot5.csv](./phase14_results/phase14_bugsinpy_pilot5.csv).
 
 ---
 
 ## 8. Generated Data Exports (Directly From SQLite)
-- [phase14_bugsinpy_full26_combined.json](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase14_results/phase14_bugsinpy_full26_combined.json)
-- [phase14_bugsinpy_full26_combined.csv](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase14_results/phase14_bugsinpy_full26_combined.csv)
-- [phase14_bugsinpy_full26_abcd.json](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase14_results/phase14_bugsinpy_full26_abcd.json) & [phase14_bugsinpy_full26_abcd.csv](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase14_results/phase14_bugsinpy_full26_abcd.csv)
-- [phase14_bugsinpy_full26_e.json](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase14_results/phase14_bugsinpy_full26_e.json) & [phase14_bugsinpy_full26_e.csv](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase14_results/phase14_bugsinpy_full26_e.csv)
+- [phase14_bugsinpy_full26_combined.json](./phase14_results/phase14_bugsinpy_full26_combined.json)
+- [phase14_bugsinpy_full26_combined.csv](./phase14_results/phase14_bugsinpy_full26_combined.csv)
+- [phase14_bugsinpy_full26_abcd.json](./phase14_results/phase14_bugsinpy_full26_abcd.json) & [phase14_bugsinpy_full26_abcd.csv](./phase14_results/phase14_bugsinpy_full26_abcd.csv)
+- [phase14_bugsinpy_full26_e.json](./phase14_results/phase14_bugsinpy_full26_e.json) & [phase14_bugsinpy_full26_e.csv](./phase14_results/phase14_bugsinpy_full26_e.csv)
 
 ---
 

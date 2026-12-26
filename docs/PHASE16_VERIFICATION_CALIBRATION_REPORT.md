@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary
 
-Phase 16 audited why hard verification reduced recall in Phase 15 ([PHASE16_VERIFICATION_BASELINE_AUDIT.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE16_VERIFICATION_BASELINE_AUDIT.md)) and discovered an autoregressive **field-ordering contradiction** on `BugsInPy tqdm #1` (where Gemini emitted `"decision": "Rejected"` before writing *"Thus LOG-001 is actually Verified"* in `"reason"`).
+Phase 16 audited why hard verification reduced recall in Phase 15 ([PHASE16_VERIFICATION_BASELINE_AUDIT.md](./PHASE16_VERIFICATION_BASELINE_AUDIT.md)) and discovered an autoregressive **field-ordering contradiction** on `BugsInPy tqdm #1` (where Gemini emitted `"decision": "Rejected"` before writing *"Thus LOG-001 is actually Verified"* in `"reason"`).
 
 Reordering `VERIFICATION_RESPONSE_SCHEMA` to **reason-first** (`"reason"` before `"decision"`), adding **three explicit verification modes** (`hard_reject`, `soft_downgrade`, `calibrated`), and adding **full candidate audit telemetry** produced our **best real-world BugsInPy results to date**:
 - **All-time high strict `line_window ±2` F1:** `p16-A-hard` reached **`F1 = 0.1573` (`P = 0.1892`, `R = 0.1346`)** — **+112% rel. F1 vs. `p15-E v2` (`0.0741`), +33.6% rel. vs. `p14-E` (`0.1177`), and 6.4× Static AST (`0.0247`).**
@@ -37,7 +37,7 @@ Reordering `VERIFICATION_RESPONSE_SCHEMA` to **reason-first** (`"reason"` before
 
 ## 3. Full 26-Bug Three-Mode Comparison (`p16_r1`, 78 / 78 Completed, 0 Failed)
 
-Generated directly from SQLite: [phase16_calibration_summary.json](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase16_results/phase16_calibration_summary.json) & [phase16_all_completed_runs.csv](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase16_results/phase16_all_completed_runs.csv).
+Generated directly from SQLite: [phase16_calibration_summary.json](./phase16_results/phase16_calibration_summary.json) & [phase16_all_completed_runs.csv](./phase16_results/phase16_all_completed_runs.csv).
 
 ### 3.1 Primary Policy: `line_window ±2` (defect + risk only, strict 1-to-1)
 

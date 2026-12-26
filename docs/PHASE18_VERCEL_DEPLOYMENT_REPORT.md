@@ -3,9 +3,9 @@
 **Status:** **BLOCKED** (Requires user GitHub push, deployed Render backend URL, and Vercel account; no hosted frontend deployed from this sandbox.)
 
 ## Configuration Ready
-- SPA Rewrites: [frontend/vercel.json](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/frontend/vercel.json) (`/(.*) -> /index.html`)
-- Env Template: [frontend/.env.example](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/frontend/.env.example) (`VITE_API_BASE_URL`, optional `VITE_GITHUB_REPO_URL`)
-- Production API client: [client.ts](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/frontend/src/api/client.ts) uses `VITE_API_BASE_URL` (zero hardcoded `localhost`)
+- SPA Rewrites: [frontend/vercel.json](../frontend/vercel.json) (`/(.*) -> /index.html`)
+- Env Template: [frontend/.env.example](../frontend/.env.example) (`VITE_API_BASE_URL`, optional `VITE_GITHUB_REPO_URL`)
+- Production API client: [client.ts](../frontend/src/api/client.ts) uses `VITE_API_BASE_URL` (zero hardcoded `localhost`)
 - Local production build verified: `tsc && vite build` → `1631 modules`, `dist/assets/index-DV0Tfosq.js 488.77 kB`
 
 ## Post-Deploy Steps (Run Once Render URL Exists)

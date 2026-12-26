@@ -8,7 +8,7 @@
 ## 1. Already Production-Ready
 - **Modular FastAPI + React/TypeScript/Vite Architecture:** Cleanly separated API routers, Pydantic v2 schemas, SQLAlchemy 2.x ORM, AST analyzer, repository intelligence, multi-agent orchestrator, and benchmarking engine.
 - **Gemini-Only Structured Output & Error Handling:** `responseSchema` (`REVIEW_RESPONSE_SCHEMA`, `AGENT_REVIEW_RESPONSE_SCHEMA`, reason-first `VERIFICATION_RESPONSE_SCHEMA`), bounded retry & transient backoff, zero mock fallback in live runs.
-- **Upload & Archive Security:** Path-traversal blocking, symlink/null-byte/binary checks, UTF-8 validation, file/ZIP/uncompressed size limits, zero execution of uploaded source code ([file_handler.py](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/app/utils/file_handler.py)).
+- **Upload & Archive Security:** Path-traversal blocking, symlink/null-byte/binary checks, UTF-8 validation, file/ZIP/uncompressed size limits, zero execution of uploaded source code ([file_handler.py](../backend/app/utils/file_handler.py)).
 - **Secret Redaction & Prompt-Injection Framing:** Regex secret redaction before LLM calls, untrusted-data delimiters, safe identifier sanitization, zero API keys returned by settings/diagnostics endpoints.
 - **Historical Data Integrity:** `321` experiments and `577` scorecards intact in `backend/reviewx.db`, non-destructive additive migrations.
 - **Verification & Testing:** `103` passing backend tests, clean Vite production build (`1630 modules`), GitHub Actions CI workflow (`.github/workflows/ci.yml`), `render.yaml`, `backend/Dockerfile` (non-root `appuser` + `HEALTHCHECK`), `frontend/vercel.json`.

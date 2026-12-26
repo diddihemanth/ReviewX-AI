@@ -6,11 +6,11 @@
 ---
 
 ## What Was Improved & Fixed
-- **Frontend Resilience:** Added [ErrorBoundary.tsx](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/frontend/src/components/ErrorBoundary.tsx) wrapping all workspace pages in [App.tsx](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/frontend/src/App.tsx).
-- **Source Code Viewer:** Upgraded [CodeViewer.tsx](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/frontend/src/components/CodeViewer.tsx) with one-click **Copy** button, empty-source fallback, and muted comment styling.
-- **CI Workflow:** Added [.github/workflows/ci.yml](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/.github/workflows/ci.yml) running deterministic backend `pytest` (no API keys required) and frontend TypeScript + Vite build.
-- **Deployment Configurations:** Added [backend/Dockerfile](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/Dockerfile) (non-root user + `/api/health` check), [frontend/vercel.json](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/frontend/vercel.json), [render.yaml](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/render.yaml), and [.env.production.example](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/.env.production.example).
-- **Documentation & Showcase:** Created [PHASE10_PRODUCT_AUDIT.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE10_PRODUCT_AUDIT.md), [ARCHITECTURE.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/ARCHITECTURE.md), [SETUP.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/SETUP.md), [SECURITY.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/SECURITY.md), [DEMO.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/DEMO.md), [DEPLOYMENT.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/DEPLOYMENT.md), [RESUME_PROJECT_ENTRY.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/RESUME_PROJECT_ENTRY.md), and upgraded [README.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/README.md).
+- **Frontend Resilience:** Added [ErrorBoundary.tsx](../frontend/src/components/ErrorBoundary.tsx) wrapping all workspace pages in [App.tsx](../frontend/src/App.tsx).
+- **Source Code Viewer:** Upgraded [CodeViewer.tsx](../frontend/src/components/CodeViewer.tsx) with one-click **Copy** button, empty-source fallback, and muted comment styling.
+- **CI Workflow:** Added [.github/workflows/ci.yml](../.github/workflows/ci.yml) running deterministic backend `pytest` (no API keys required) and frontend TypeScript + Vite build.
+- **Deployment Configurations:** Added [backend/Dockerfile](../backend/Dockerfile) (non-root user + `/api/health` check), [frontend/vercel.json](../frontend/vercel.json), [render.yaml](../render.yaml), and [.env.production.example](../.env.production.example).
+- **Documentation & Showcase:** Created [PHASE10_PRODUCT_AUDIT.md](./PHASE10_PRODUCT_AUDIT.md), [ARCHITECTURE.md](./ARCHITECTURE.md), [SETUP.md](./SETUP.md), [SECURITY.md](./SECURITY.md), [DEMO.md](./DEMO.md), [DEPLOYMENT.md](./DEPLOYMENT.md), [RESUME_PROJECT_ENTRY.md](./RESUME_PROJECT_ENTRY.md), and upgraded [README.md](../README.md).
 
 ## Readiness Summary
 - **Tests Executed:** Backend `pytest` (`72/72` deterministic tests verified), frontend `tsc && vite build`.

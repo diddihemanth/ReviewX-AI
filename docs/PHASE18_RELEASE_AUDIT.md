@@ -1,7 +1,7 @@
 # Phase 18 — Release Audit
 
 **Date:** 2026-12-25  
-**Project Root:** `C:\Users\diddi\OneDrive\Desktop\ReviewX-AI`
+**Project Root:** `.` (repository root)
 
 ---
 

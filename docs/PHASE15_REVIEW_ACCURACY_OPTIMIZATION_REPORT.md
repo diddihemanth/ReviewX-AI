@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary & Phase 14 vs Phase 15 Measured Outcomes
 
-Phase 15 targeted four evidence-backed root causes identified in [PHASE15_BASELINE_AUDIT.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE15_BASELINE_AUDIT.md): malformed Gemini JSON on regex-heavy files, deterministic `%` string formatting mistaken for division-by-zero, silent bottom-of-file truncation in repository context, and wasted verifier calls rejecting `AST-COMPLEXITY` metrics.
+Phase 15 targeted four evidence-backed root causes identified in [PHASE15_BASELINE_AUDIT.md](./PHASE15_BASELINE_AUDIT.md): malformed Gemini JSON on regex-heavy files, deterministic `%` string formatting mistaken for division-by-zero, silent bottom-of-file truncation in repository context, and wasted verifier calls rejecting `AST-COMPLEXITY` metrics.
 
 **What measurably improved (100% SQLite-backed, zero mock fallback):**
 - **Malformed JSON eliminated: `4` → `0` (`−100%`)** across all **130 / 130** completed Phase 15 runs (`p15-A` through `p15-E`, including `tqdm #4` and `tqdm #7`).
@@ -44,7 +44,7 @@ Phase 15 targeted four evidence-backed root causes identified in [PHASE15_BASELI
 
 ## 3. Side-by-Side Full 26-Bug Comparison (Generated From SQLite)
 
-Source files: [phase15_vs_phase14_comparison.json](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase15_results/phase15_vs_phase14_comparison.json) & [phase15_vs_phase14_comparison.csv](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase15_results/phase15_vs_phase14_comparison.csv).
+Source files: [phase15_vs_phase14_comparison.json](./phase15_results/phase15_vs_phase14_comparison.json) & [phase15_vs_phase14_comparison.csv](./phase15_results/phase15_vs_phase14_comparison.csv).
 
 ### 3.1 Primary Policy: `line_window` (±2, defect + risk only, strict 1-to-1)
 
@@ -85,7 +85,7 @@ During the first `p15_full26_e` run, `base_agent.py` inadvertently passed `REVIE
 - **Frontend build:** `npm.cmd run build --prefix frontend` → **`tsc && vite build` passed** (`1630 modules`, `dist/assets/index-BqYjf9co.js 480.40 kB`).
 - **Live Gemini Pilot (`p15_pilot5`):** `20 / 20` completed, `0` failures, `0` malformed JSON (including `tqdm #4` & `tqdm #7`).
 - **Full 26-bug Live Gemini (`p15_full26_abcd` + `p15_full26_e_v2`):** **130 / 130** bugs completed across A–E (with `httpie #3` and `httpie #4` transiently hitting HTTP 429 RPM bursts, preserved & recovered via `--resume`), **`0` malformed JSON**, **1,715,099** actual provider-reported tokens (`266,138 + 266,290 + 228,757 + 953,914`).
-- **Exports:** [p15_pilot5.json](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase15_results/p15_pilot5.json), [p15_full26_abcd.json](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase15_results/p15_full26_abcd.json), [p15_full26_e_v2.json](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase15_results/p15_full26_e_v2.json), [phase15_vs_phase14_comparison.json](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase15_results/phase15_vs_phase14_comparison.json), [phase15_vs_phase14_comparison.csv](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/phase15_results/phase15_vs_phase14_comparison.csv).
+- **Exports:** [p15_pilot5.json](./phase15_results/p15_pilot5.json), [p15_full26_abcd.json](./phase15_results/p15_full26_abcd.json), [p15_full26_e_v2.json](./phase15_results/p15_full26_e_v2.json), [phase15_vs_phase14_comparison.json](./phase15_results/phase15_vs_phase14_comparison.json), [phase15_vs_phase14_comparison.csv](./phase15_results/phase15_vs_phase14_comparison.csv).
 
 ---
 

@@ -26,10 +26,10 @@ Investigate whether fixing Python lexical scope resolution and separating `confi
   - Genuine AST recall on real semantic bugs: **`1.92%`** (`1/52`), confirming that syntactic static analysis alone is insufficient for real-world semantic defect detection.
 
 ## 3. Dataset, Rule-Level, & Error Analyses
-- Dataset provenance & upstream licenses: [PHASE7_DATASET_VALIDATION_REPORT.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE7_DATASET_VALIDATION_REPORT.md)
-- Baseline audit: [PHASE8_BASELINE_AUDIT.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE8_BASELINE_AUDIT.md)
-- Rule-level statistics: [PHASE8_RULE_LEVEL_ANALYSIS.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE8_RULE_LEVEL_ANALYSIS.md)
-- Error analysis: [PHASE8_ERROR_ANALYSIS_REPORT.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE8_ERROR_ANALYSIS_REPORT.md)
+- Dataset provenance & upstream licenses: [PHASE7_DATASET_VALIDATION_REPORT.md](./PHASE7_DATASET_VALIDATION_REPORT.md)
+- Baseline audit: [PHASE8_BASELINE_AUDIT.md](./PHASE8_BASELINE_AUDIT.md)
+- Rule-level statistics: [PHASE8_RULE_LEVEL_ANALYSIS.md](./PHASE8_RULE_LEVEL_ANALYSIS.md)
+- Error analysis: [PHASE8_ERROR_ANALYSIS_REPORT.md](./PHASE8_ERROR_ANALYSIS_REPORT.md)
 
 ## 4. Live AI Evaluation Status (Configs B–F)
 - Checked `.env`, `GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, and local Ollama port `11434`: **none configured**.

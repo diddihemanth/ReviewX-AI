@@ -8,11 +8,11 @@
 We evaluate ReviewX AI on **26 authentic open-source Python bugs** from `soarsmu/BugsInPy` (`PySnooper`, `cookiecutter`, `httpie`, `sanic`, `tqdm`; 57 total patch hunks, 34 ambiguous hunks excluded from strict line scoring). Deterministic AST static analysis (**Configuration A**) achieves `Precision = 0.0201`, `Recall = 0.0769`, `F1 = 0.0319` under strict `line_window (±2)` matching (`TP=4, FP=195, FN=48`; total latency `2,733 ms`, avg `105.1 ms/bug`), exposing a stark gap versus the synthetic 21-defect development benchmark (`F1 = 0.8333`). *[TODO: Complete live Configurations B–F once provider credentials are configured before finalizing conclusions on RQ1–RQ7.]*
 
 ## 1. Research Questions & Hypotheses
-See [docs/PHASE7_EXPERIMENT_PLAN.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE7_EXPERIMENT_PLAN.md) (RQ1–RQ7, falsifiable hypotheses).
+See [docs/PHASE7_EXPERIMENT_PLAN.md](./PHASE7_EXPERIMENT_PLAN.md) (RQ1–RQ7, falsifiable hypotheses).
 
 ## 2. Dataset Description & Provenance
 - **Source:** Official `soarsmu/BugsInPy` metadata + upstream GitHub raw files at exact `buggy_commit_id` / `fixed_commit_id` hashes.
-- **Note on License:** `soarsmu/BugsInPy` root has no `LICENSE` file; upstream repos verified MIT / BSD-style ([docs/PHASE7_DATASET_VALIDATION_REPORT.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE7_DATASET_VALIDATION_REPORT.md)).
+- **Note on License:** `soarsmu/BugsInPy` root has no `LICENSE` file; upstream repos verified MIT / BSD-style ([docs/PHASE7_DATASET_VALIDATION_REPORT.md](./PHASE7_DATASET_VALIDATION_REPORT.md)).
 - **Population:** 26 bugs (5 repos), 57 hunks (23 clean strict hunks across 19 bugs; 34 ambiguous hunks), 4 cross-file bugs.
 
 ## 3. Measured Comparison Table (`line_window ±2`, BugsInPy `n = 26`, 52 strict-eligible / 57 total hunks)
@@ -33,8 +33,8 @@ See [docs/PHASE7_EXPERIMENT_PLAN.md](file:///c:/Users/diddi/OneDrive/Desktop/Rev
 - Note: Gain over `line_window` is largely driven by generic complexity / undefined-identifier warnings inside large modified functions rather than semantic defect identification.
 
 ## 4. Statistical, Error & Cost-Latency Analysis
-- Error Analysis: [docs/PHASE7_ERROR_ANALYSIS_REPORT.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE7_ERROR_ANALYSIS_REPORT.md) (`57.9%` of FPs from `Runtime Exception` undefined-identifier heuristic; `36.9%` from `Code Quality`).
-- Statistical Analysis: [docs/PHASE7_STATISTICAL_ANALYSIS.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE7_STATISTICAL_ANALYSIS.md) (exploratory per-bug & per-repository breakdown).
+- Error Analysis: [docs/PHASE7_ERROR_ANALYSIS_REPORT.md](./PHASE7_ERROR_ANALYSIS_REPORT.md) (`57.9%` of FPs from `Runtime Exception` undefined-identifier heuristic; `36.9%` from `Code Quality`).
+- Statistical Analysis: [docs/PHASE7_STATISTICAL_ANALYSIS.md](./PHASE7_STATISTICAL_ANALYSIS.md) (exploratory per-bug & per-repository breakdown).
 - Cost & Latency: Deterministic Config A completed all 26 authentic bugs in `2.73 seconds` total (`$0.00`, `0` tokens). Live LLM token/cost/latency overhead remains unmeasured.
 
 ## 5. Discussion & Conclusions (Strictly Evidence-Backed)

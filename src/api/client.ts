@@ -25,29 +25,107 @@ import type {
   SymbolListResponse,
 } from "../types/review";
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ?? "";
+/**
+ * Normalize VITE_API_BASE_URL so trailing slashes or an accidental trailing `/api`
+ * never produce malformed or duplicated `/api/api/...` URLs.
+ */
+export function normalizeApiBase(raw?: string): string {
+  const trimmed = (raw ?? "").trim().replace(/\/+$/, "");
+  if (!trimmed) return "";
+  return trimmed.replace(/\/api$/i, "");
+}
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const url = `${API_BASE}${path}`;
-  const res = await fetch(url, init);
-  if (!res.ok) {
-    let detail = `Request failed (${res.status})`;
+const API_BASE = normalizeApiBase(import.meta.env.VITE_API_BASE_URL as string | undefined);
+
+export function buildApiUrl(path: string, base: string = API_BASE): string {
+  const normalizedBase = normalizeApiBase(base);
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  return `${normalizedBase}${normalizedPath}`;
+}
+
+function describeTargetOrigin(url: string): string {
+  if (/^https?:\/\//i.test(url)) {
+    try {
+      return new URL(url).origin;
+    } catch {
+      return url;
+    }
+  }
+  return typeof window !== "undefined" ? `${window.location.origin} (relative)` : "relative origin";
+}
+
+async function fetchWithDiagnostics(url: string, path: string, init?: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, init);
+  } catch (err) {
+    const origin = describeTargetOrigin(url);
+    const baseMsg = err instanceof Error && err.message ? err.message : "Network error";
+    throw new Error(
+      `Unable to reach API at ${origin}${path} (${baseMsg}). ` +
+        `Verify the backend is running, VITE_API_BASE_URL is configured correctly, and CORS_ORIGINS allows this frontend origin.`
+    );
+  }
+}
+
+async function readErrorDetail(res: Response, path: string): Promise<string> {
+  const contentType = (res.headers.get("content-type") ?? "").toLowerCase();
+  if (contentType.includes("application/json")) {
     try {
       const errBody = await res.json();
       if (errBody && typeof errBody.detail === "string") {
-        detail = errBody.detail;
-      } else if (Array.isArray(errBody?.detail) && errBody.detail[0]?.msg) {
-        detail = errBody.detail[0].msg;
+        return errBody.detail;
+      }
+      if (Array.isArray(errBody?.detail) && errBody.detail[0]?.msg) {
+        return String(errBody.detail[0].msg);
       }
     } catch {
-      // Keep default status message
+      // Fall through to generic status diagnostic
     }
-    throw new Error(detail);
+  } else if (contentType.includes("text/html")) {
+    return `Backend returned HTTP ${res.status} (HTML error page) for ${path}.`;
+  } else if (contentType.includes("text/plain")) {
+    try {
+      const text = (await res.text()).trim();
+      if (text) return `Request failed (${res.status}): ${text.slice(0, 180)}`;
+    } catch {
+      // Fall through to generic status diagnostic
+    }
+  }
+  return `Request failed (${res.status}) for ${path}.`;
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const url = buildApiUrl(path);
+  const res = await fetchWithDiagnostics(url, path, init);
+  if (!res.ok) {
+    throw new Error(await readErrorDetail(res, path));
   }
   if (res.status === 204) {
     return undefined as T;
   }
-  return (await res.json()) as T;
+  const contentType = (res.headers.get("content-type") ?? "").toLowerCase();
+  if (contentType.includes("text/html")) {
+    const origin = describeTargetOrigin(url);
+    throw new Error(
+      `Expected JSON from ${path} at ${origin}, but received an HTML page instead. ` +
+        `Check that VITE_API_BASE_URL points to the FastAPI backend URL.`
+    );
+  }
+  try {
+    return (await res.json()) as T;
+  } catch {
+    const label = contentType ? contentType.split(";")[0] : "unknown content type";
+    throw new Error(`Invalid JSON response from ${path} (${label}).`);
+  }
+}
+
+async function requestText(path: string, label: string): Promise<string> {
+  const url = buildApiUrl(path);
+  const res = await fetchWithDiagnostics(url, path);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch ${label} (${res.status}): ${await readErrorDetail(res, path)}`);
+  }
+  return await res.text();
 }
 
 export const api = {
@@ -298,13 +376,11 @@ export const api = {
       `/api/benchmark/experiments/${encodeURIComponent(experimentId)}/error-analysis`
     ),
 
-  getExperimentReportText: async (experimentId: string, format: "markdown" | "csv" | "json") => {
-    const res = await fetch(
-      `${API_BASE}/api/benchmark/experiments/${encodeURIComponent(experimentId)}/report?format=${format}`
-    );
-    if (!res.ok) throw new Error(`Failed to fetch ${format} report (${res.status})`);
-    return await res.text();
-  },
+  getExperimentReportText: async (experimentId: string, format: "markdown" | "csv" | "json") =>
+    requestText(
+      `/api/benchmark/experiments/${encodeURIComponent(experimentId)}/report?format=${format}`,
+      `${format} report`
+    ),
 
   benchmarkScorecards: (datasetId?: string, executionNature?: string) => {
     const p = new URLSearchParams();
@@ -362,33 +438,25 @@ export const api = {
       { method: "POST" }
     ),
 
-  getExperimentPaperDraft: async (experimentId: string) => {
-    const res = await fetch(
-      `${API_BASE}/api/benchmark/experiments/${encodeURIComponent(experimentId)}/paper`
-    );
-    if (!res.ok) throw new Error(`Failed to fetch paper draft (${res.status})`);
-    return await res.text();
-  },
+  getExperimentPaperDraft: async (experimentId: string) =>
+    requestText(
+      `/api/benchmark/experiments/${encodeURIComponent(experimentId)}/paper`,
+      "paper draft"
+    ),
 
-  getResearchDesign: async () => {
-    const res = await fetch(`${API_BASE}/api/benchmark/research-design`);
-    if (!res.ok) throw new Error(`Failed to fetch research design (${res.status})`);
-    return await res.text();
-  },
+  getResearchDesign: async () =>
+    requestText("/api/benchmark/research-design", "research design"),
 
   downloadResearchPackageUrl: (experimentId: string) =>
-    `${API_BASE}/api/benchmark/experiments/${encodeURIComponent(experimentId)}/package`,
+    buildApiUrl(`/api/benchmark/experiments/${encodeURIComponent(experimentId)}/package`),
 
   /* ==================== Phase 6: Empirical Validation & BugsInPy ==================== */
 
   benchmarkEmpiricalPresets: () =>
     request<ReviewerConfigSpec[]>("/api/benchmark/presets/empirical"),
 
-  getDatasetAcquisitionGuide: async () => {
-    const res = await fetch(`${API_BASE}/api/benchmark/datasets/acquisition-guide`);
-    if (!res.ok) throw new Error(`Failed to fetch acquisition guide (${res.status})`);
-    return await res.text();
-  },
+  getDatasetAcquisitionGuide: async () =>
+    requestText("/api/benchmark/datasets/acquisition-guide", "acquisition guide"),
 
   inspectPatchGT: (payload: { patch_text: string; defect_id_prefix?: string }) =>
     request<{

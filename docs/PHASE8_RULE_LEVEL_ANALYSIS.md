@@ -1,7 +1,7 @@
 # Phase 8 — Rule-Level False-Positive Analysis (BugsInPy, `n = 26`)
 
 **Dataset:** Unchanged 26 authentic BugsInPy open-source bugs (`57` production hunks; `34` ambiguous hunks excluded from strict `line_window ±2` scoring).  
-**Source of Truth:** Persisted Phase 7 (immutable) and Phase 8 experiments in `backend/reviewx.db` computed via [rule_analysis.py](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/app/benchmarking/rule_analysis.py).
+**Source of Truth:** Persisted Phase 7 (immutable) and Phase 8 experiments in `backend/reviewx.db` computed via [rule_analysis.py](../backend/app/benchmarking/rule_analysis.py).
 
 ---
 

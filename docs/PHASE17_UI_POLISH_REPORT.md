@@ -6,11 +6,11 @@
 ---
 
 ## Improvements Applied
-1. **Portfolio Showcase Page ([ShowcasePage.tsx](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/frontend/src/pages/ShowcasePage.tsx)):**
+1. **Portfolio Showcase Page ([ShowcasePage.tsx](../frontend/src/pages/ShowcasePage.tsx)):**
    - Dedicated first-click overview for recruiters and first-time visitors explaining value proposition, 6 core capabilities, measured BugsInPy results (strict `line_window ±2` vs `function_level` clearly separated), tech stack, and honest limitations.
    - Dual clearly-labeled demo buttons: **Run Deterministic Demo (No API Key)** vs **Run Live Gemini Sample** (disabled with explanatory tooltip when no key is configured).
    - Optional `VITE_GITHUB_REPO_URL` external link button.
-2. **Brand & Navigation Polish ([Sidebar.tsx](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/frontend/src/components/Sidebar.tsx), [TopBar.tsx](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/frontend/src/components/TopBar.tsx)):**
+2. **Brand & Navigation Polish ([Sidebar.tsx](../frontend/src/components/Sidebar.tsx), [TopBar.tsx](../frontend/src/components/TopBar.tsx)):**
    - Replaced stale `"Phase 1 MVP"` badge with **`"Gemini · Release v1.0"`**.
    - Updated footer caption to accurately reflect AST + Gemini, Repository Intelligence, Multi-Agent Verification, and BugsInPy benchmarking.
    - Added **Showcase** as the top sidebar item and page header title/subtitle.

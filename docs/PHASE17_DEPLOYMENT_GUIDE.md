@@ -35,7 +35,7 @@ docker compose down
 
 ## 3. Backend + PostgreSQL Deployment (Render)
 1. Push repository to GitHub (confirm `.env` and `backend/reviewx.db` are **not** tracked).
-2. In Render, create a Blueprint from [render.yaml](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/render.yaml):
+2. In Render, create a Blueprint from [render.yaml](../render.yaml):
    - Provisions managed PostgreSQL (`reviewx-db`) and Docker web service (`reviewx-ai-backend`).
    - `normalize_database_url()` automatically rewrites `postgres://` / `postgresql://` to `postgresql+psycopg://`.
    - `healthCheckPath: /api/health` verifies container health.
@@ -46,7 +46,7 @@ docker compose down
 
 ## 4. Frontend Deployment (Vercel)
 1. Import repo into Vercel with **Root Directory** = `frontend`.
-2. [frontend/vercel.json](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/frontend/vercel.json) already configures SPA rewrites (`/(.*) -> /index.html`).
+2. [frontend/vercel.json](../frontend/vercel.json) already configures SPA rewrites (`/(.*) -> /index.html`).
 3. Set environment variables:
    - `VITE_API_BASE_URL` → your deployed Render backend URL (no trailing slash).
    - `VITE_GITHUB_REPO_URL` → optional link shown on the Showcase page.

@@ -6,7 +6,7 @@
 ---
 
 ## 1. Public-Exposure Protections Implemented in Phase 18
-1. **Per-IP Sliding-Window Rate Limiter ([rate_limit.py](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/backend/app/core/rate_limit.py)):**
+1. **Per-IP Sliding-Window Rate Limiter ([rate_limit.py](../backend/app/core/rate_limit.py)):**
    - Zero-dependency, thread-safe in-memory limiter (`RATE_LIMIT_PER_MINUTE=60` in prod, `120` dev; stricter `LLM_RATE_LIMIT_PER_MINUTE=10` in prod, `15` dev).
    - Returns clean `HTTP 429` with `Retry-After: 60`.
    - Health/readiness endpoints (`/api/health`, `/api/ready`, `/`) remain exempt so hosting health checks are never throttled.

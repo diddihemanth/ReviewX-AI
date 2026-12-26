@@ -1,7 +1,7 @@
 # Phase 19 — Final Codebase Cleanup Report
 
 **Date:** 2026-12-25  
-**External Backup:** `C:\Users\diddi\.gemini\antigravity\brain\124d2b94-58bb-4c8f-9c84-403806d93bdf\scratch\phase19_backup\` (`reviewx.db.bak` `61.28 MB` + source snapshot)
+**External Backup:** local out-of-repo snapshot (not committed)
 
 ---
 
@@ -63,7 +63,7 @@
 ---
 
 ## 5. Companion Phase 19 Reports
-- [PHASE19_CLEANUP_BASELINE.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE19_CLEANUP_BASELINE.md)
-- [PHASE19_DEAD_CODE_AUDIT.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE19_DEAD_CODE_AUDIT.md)
-- [PHASE19_DEPENDENCY_CLEANUP.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE19_DEPENDENCY_CLEANUP.md)
-- [PHASE19_DOCUMENTATION_CLEANUP.md](file:///c:/Users/diddi/OneDrive/Desktop/ReviewX-AI/docs/PHASE19_DOCUMENTATION_CLEANUP.md)
+- [PHASE19_CLEANUP_BASELINE.md](./PHASE19_CLEANUP_BASELINE.md)
+- [PHASE19_DEAD_CODE_AUDIT.md](./PHASE19_DEAD_CODE_AUDIT.md)
+- [PHASE19_DEPENDENCY_CLEANUP.md](./PHASE19_DEPENDENCY_CLEANUP.md)
+- [PHASE19_DOCUMENTATION_CLEANUP.md](./PHASE19_DOCUMENTATION_CLEANUP.md)
